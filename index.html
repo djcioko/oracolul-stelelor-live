@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oracolul Stelelor Live</title>
 <style>
-:root{--a:#b388ff;--b:#ff6ec7;--bg:#0b0816;--pn:#141026;--pn2:#1c1634;--tx:#ece8ff;--mu:#9a93bd;--ok:#4ade80;--er:#f87171;--wr:#fbbf24}
+:root{--a:#b388ff;--b:#ff6ec7;--bg:#0b0816;--pn:#141026;--pn2:#1c1634;--tx:#ece8ff;--mu:#9a93bd;--ok:#4ade80;--er:#f87171;--wr:#fbbf24;--gold:#ffd166;--gold2:#ff9f1c}
 body[data-v=gold]{--a:#ffd166;--b:#ff9f1c}
 body[data-v=emerald]{--a:#5eead4;--b:#34d399}
 body[data-v=ruby]{--a:#ff6b81;--b:#ffb199}
@@ -15,11 +15,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.
 /* LAYOUT 3 COLOANE: 1. Control Board | 2. Text Generare | 3. Cadru Liber Foto/Clip */
 .app{display:grid;grid-template-columns:minmax(310px,400px) minmax(280px,380px) 1fr;height:100vh;overflow:hidden}
 .panel{background:var(--pn);overflow-y:auto;border-right:1px solid #2a2347;display:flex;flex-direction:column}
-.text-board{background:#100c20;border-right:1px solid #2a2347;display:flex;flex-direction:column;padding:14px;overflow-y:auto}
+.text-board{background:#100c20;border-right:1px solid #2a2347;display:flex;flex-direction:column;padding:14px;overflow-y:auto;position:relative}
 .text-board-hdr{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2a2347;margin-bottom:12px}
 .text-board-hdr h2{margin:0;font-size:13px;letter-spacing:.08em;color:var(--a);text-transform:uppercase}
-.tb-box{background:var(--pn2);border:1px solid #2a2347;border-radius:12px;padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.tb-who{font-size:19px;font-weight:800;color:var(--tx)}
+.tb-box{background:var(--pn2);border:1px solid #2a2347;border-radius:12px;padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative}
+.tb-user-row{display:flex;align-items:center;gap:10px}
+.tb-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--a);box-shadow:0 0 12px rgba(179,136,255,.35);display:none;flex:0 0 auto;background:#0b0816}
+.tb-avatar.show{display:block}
+.tb-who{font-size:19px;font-weight:800;color:var(--tx);line-height:1.2}
 .tb-meta{font-size:12px;color:var(--a);margin-top:2px}
 .tb-const{height:110px;margin:6px 0}
 .tb-const svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px var(--a))}
@@ -34,6 +37,37 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.
 .tb-text span.cu,.tb-riddle span.cu{color:var(--b);font-weight:700}
 .tb-text span.sp,.tb-riddle span.sp{color:#fff}
 .tb-status{padding-top:10px;border-top:1px solid #2a2347;font-size:12px;color:var(--mu)}
+
+/* CADRU MIC GOLDEN NEON TEXT ÎN STANDBY */
+.golden-standby{
+  display:none;
+  margin-top:10px;
+  padding:8px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,209,102,.75);
+  background:radial-gradient(circle at 50% 50%,rgba(255,159,28,.16),rgba(20,13,34,.92));
+  color:var(--gold);
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.03em;
+  text-align:center;
+  text-shadow:0 0 8px rgba(255,209,102,.75),0 0 18px rgba(255,159,28,.45);
+  box-shadow:0 0 12px rgba(255,209,102,.22),inset 0 0 10px rgba(255,209,102,.12);
+  animation:goldPulse 2.1s ease-in-out infinite;
+}
+.golden-standby.active{display:block}
+@keyframes goldPulse{
+  0%,100%{
+    transform:scale(1);
+    box-shadow:0 0 10px rgba(255,209,102,.2),inset 0 0 8px rgba(255,209,102,.1);
+    text-shadow:0 0 6px rgba(255,209,102,.65),0 0 14px rgba(255,159,28,.35);
+  }
+  50%{
+    transform:scale(1.02);
+    box-shadow:0 0 20px rgba(255,209,102,.55),inset 0 0 14px rgba(255,209,102,.25);
+    text-shadow:0 0 12px rgba(255,209,102,1),0 0 24px rgba(255,159,28,.75);
+  }
+}
 
 .top{padding:12px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--pn);z-index:5;border-bottom:1px solid #2a2347}
 .top h1{font-size:15px;margin:0;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.08em}
@@ -59,6 +93,7 @@ button.sm{padding:4px 8px;font-size:11px}
 .q{list-style:none;margin:10px 0 0;padding:0}
 .q li{background:var(--pn2);border-radius:10px;padding:8px 10px;margin-bottom:6px;display:flex;gap:8px;align-items:center;border-left:3px solid transparent}
 .q li.playing{border-left-color:var(--ok)}.q li.done{opacity:.5}.q li.vip{border-left-color:var(--wr)}
+.q-av{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid #3a3166}
 .q .info{flex:1;min-width:0}.q .nm{font-weight:600}.q .sub{font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .log{font-size:11px;color:var(--mu);max-height:180px;overflow:auto;background:#0f0b1f;border-radius:8px;padding:8px;margin-top:8px}
 pre{background:#0f0b1f;padding:10px;border-radius:8px;overflow:auto;font-size:11px;white-space:pre-wrap}
@@ -191,6 +226,11 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
 
   <!-- ASPECT / DATE -->
   <div class="tab" id="t6">
+    <h3>✨ Cadru Golden Neon Standby</h3>
+    <div class="chk"><input type="checkbox" data-k="goldenStandbyEnabled" id="gsEnabled"><label style="margin:0;color:var(--tx)" for="gsEnabled">Activează cadrul Golden Neon când este în standby</label></div>
+    <label>Text afișat în cadrul Golden Neon</label>
+    <input data-k="goldenStandbyText" id="gsText" placeholder="Chat zi de nastere Ex: 10.10">
+
     <h3>🖼️ Upload Poză / GIF / Clip Astroloagă</h3>
     <p class="h">Acceptă: <b>PNG, JPG, GIF, SVG, WEBP</b> și <b>MP4, WEBM</b>.</p>
     <input type="file" id="astroMediaFile" accept=".png,.jpg,.jpeg,.gif,.svg,.webp,.mp4,.webm,image/*,video/mp4,video/webm">
@@ -233,7 +273,7 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
     <h3>Conectare TikFinity</h3>
     <p class="h">Pornește TikFinity, conectează-te la LIVE, apoi în tab-ul <b>Live</b> apasă Conectează (ws://localhost:21213/). Evenimentele <code>chat</code> intră în coadă dacă conțin o dată validă, iar <code>gift</code> acordă prioritate VIP utilizatorului.</p>
     <h3>Alte surse (postMessage)</h3>
-<pre>window.postMessage({type:'arcana-chat', user:'Ana', text:'14.05.1995 bani'}, '*');
+<pre>window.postMessage({type:'arcana-chat', user:'Ana', text:'14.05.1995 bani', avatar:'https://...'}, '*');
 window.postMessage({type:'arcana-gift', user:'Ana', diamonds:5}, '*');
 window.postMessage({type:'arcana-cmd', cmd:'next'|'stop'}, '*');</pre>
     <h3>Șablon JSON texte custom</h3>
@@ -242,7 +282,7 @@ window.postMessage({type:'arcana-cmd', cmd:'next'|'stop'}, '*');</pre>
   </div>
 </div>
 
-<!-- COLOANA 2: TEXT GENERARE (TOT TEXTUL CITIT AICI) -->
+<!-- COLOANA 2: TEXT GENERARE (TOT TEXTUL CITIT + POZA PROFIL + CADRU GOLDEN NEON STANDBY) -->
 <div class="text-board">
   <div class="text-board-hdr">
     <h2>📜 Text Generare</h2>
@@ -250,12 +290,18 @@ window.postMessage({type:'arcana-cmd', cmd:'next'|'stop'}, '*');</pre>
   </div>
   <div class="tb-box">
     <div>
-      <div class="tb-who" id="tbWho">Nicio citire activă</div>
-      <div class="tb-meta" id="tbMeta">Scrie o dată în chat sau în panoul Manual</div>
+      <div class="tb-user-row">
+        <img id="tbAvatar" class="tb-avatar" alt="Avatar spectator">
+        <div>
+          <div class="tb-who" id="tbWho">Nicio citire activă</div>
+          <div class="tb-meta" id="tbMeta">Scrie o dată în chat sau în panoul Manual</div>
+        </div>
+      </div>
       <div class="tb-const" id="tbConst"></div>
       <div class="tb-riddle" id="tbRiddle"></div>
       <div class="tb-ans" id="tbAns"></div>
       <div class="tb-text" id="tbText">Aici va apărea textul generat pentru spectator, sincronizat cuvânt cu cuvânt cu vocea astroloagei...</div>
+      <div class="golden-standby active" id="goldenStandby">Chat zi de nastere Ex: 10.10</div>
     </div>
     <div class="tb-status" id="tbStatus">Gata de citire</div>
   </div>
@@ -303,7 +349,7 @@ if(IS_POPUP)document.body.classList.add('popup-mode');
 const LS='arcana-live-ai-v1';
 const LS_MEDIA='arcana-astro-media-v1';
 const DEF_PROMPT='Ești Oracolul Stelelor, o ghidă astrologică caldă și misterioasă care vorbește în limba română în timpul unui live. Spectator: {nume}. Data nașterii: {zi}.{luna} {an}. Zodie: {zodie} (element: {element}). Temă: {tema}. Energia zilei de naștere: {nuanta}. Cifra destinului: {cifra}. Carte tarot (doar dacă tema e tarot): {carte}. Scrie exact {propozitii} propoziții scurte, pozitive, personalizate, la persoana a doua, fără liste, fără emoji, fără markdown, fără promisiuni certe medicale, financiare sau juridice. Scrie pentru a fi rostit cu voce tare: propoziții scurte, cu virgule și puncte de suspensie pentru pauze, într-un ton blând, misterios și cald, ca o astroloagă.';
-const DEF={nume:'',dataInput:'',tema:'general',nivel:3,defaultTema:'general',chatNivel:3,source:'hybrid',groqKey:'',model:'llama-3.3-70b-versatile',temperature:.8,propozitii:3,timeoutMs:6000,systemPrompt:DEF_PROMPT,preferCustom:true,riddle:true,ttsEngine:'browser',geminiKey:'',geminiModel:'gemini-3.8-flash-tts',geminiVoice:'Sulafat',geminiStyle:'Say in a slow, mysterious and warm voice, like a fortune teller reading the stars by candlelight, with soft pauses and gentle emphasis on key words',autoNext:true,pauseMs:2000,maxQueue:40,autoSpeak:true,voiceURI:'',rate:1,pitch:1,volume:1,ttsExtUrl:'',wsUrl:'ws://localhost:21213/',wsAuto:false,cooldown:60,vipMinutes:10,requireYear:false,visual:'violet',mediaMode:'contain',mediaScale:1,customDB:{}};
+const DEF={nume:'',dataInput:'',tema:'general',nivel:3,defaultTema:'general',chatNivel:3,source:'hybrid',groqKey:'',model:'llama-3.3-70b-versatile',temperature:.8,propozitii:3,timeoutMs:6000,systemPrompt:DEF_PROMPT,preferCustom:true,riddle:true,ttsEngine:'browser',geminiKey:'',geminiModel:'gemini-3.8-flash-tts',geminiVoice:'Sulafat',geminiStyle:'Say in a slow, mysterious and warm voice, like a fortune teller reading the stars by candlelight, with soft pauses and gentle emphasis on key words',autoNext:true,pauseMs:2000,maxQueue:40,autoSpeak:true,voiceURI:'',rate:1,pitch:1,volume:1,ttsExtUrl:'',wsUrl:'ws://localhost:21213/',wsAuto:false,cooldown:60,vipMinutes:10,requireYear:false,visual:'violet',mediaMode:'contain',mediaScale:1,goldenStandbyEnabled:true,goldenStandbyText:'Chat zi de nastere Ex: 10.10',customDB:{}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
 if(typeof S.systemPrompt==='string')S.systemPrompt=S.systemPrompt.replace('Ești ARCANA,','Ești Oracolul Stelelor,');
@@ -321,6 +367,15 @@ function save(){
   },120);
 }
 
+let playing=false;
+function updateGoldenStandby(){
+  const el=$('#goldenStandby');
+  if(!el)return;
+  el.textContent=S.goldenStandbyText||'Chat zi de nastere Ex: 10.10';
+  const show=!!S.goldenStandbyEnabled && !playing;
+  el.classList.toggle('active',show);
+}
+
 function applyVisual(){
   document.body.dataset.v=S.visual;
   const stage=$('#mediaStage'),content=$('#mediaContent');
@@ -331,6 +386,7 @@ function applyVisual(){
   if($('#popScale'))$('#popScale').value=sc;
   if($('#popScaleVal'))$('#popScaleVal').textContent=Math.round(sc*100)+'%';
   if($('#popMode'))$('#popMode').value=S.mediaMode||'contain';
+  updateGoldenStandby();
 }
 
 function bindAll(){
@@ -869,9 +925,43 @@ async function speakText(text,spansBoard=[]){
   await speakBrowser(text,spansBoard);
 }
 
-/* ================= MODUL 5: COADĂ + TEXT BOARD ================= */
-let queue=[],playing=false,nextTimer=null;
+/* ================= MODUL 5: COADĂ + TEXT BOARD + AVATAR ================= */
+let queue=[],nextTimer=null;
 const vipMap=new Map(),cdMap=new Map();
+
+function extractAvatar(d){
+  if(!d||typeof d!=='object')return '';
+  const candidates=[
+    d.avatar,
+    d.avatarUrl,
+    d.profilePictureUrl,
+    d.profilePicturUrl,
+    d.profile_picture_url,
+    d.avatar_thumb,
+    d.photoUrl,
+    d.user&&d.user.profilePictureUrl,
+    d.user&&d.user.avatarUrl,
+    d.data&&d.data.profilePictureUrl
+  ];
+  const found=candidates.find(u=>typeof u==='string'&&/^https?:\/\//i.test(u.trim()));
+  return found?found.trim():'';
+}
+
+function setBoardAvatar(url){
+  const img=$('#tbAvatar');
+  if(!img)return;
+  if(!url){
+    img.classList.remove('show');
+    img.removeAttribute('src');
+    return;
+  }
+  img.onerror=()=>{
+    img.classList.remove('show');
+    img.removeAttribute('src');
+  };
+  img.src=url;
+  img.classList.add('show');
+}
 
 function toast(msg){
   const t=$('#toast');t.textContent=msg;t.classList.add('show');
@@ -892,7 +982,8 @@ function renderQueue(){
   queue.forEach((it,idx)=>{
     const li=document.createElement('li');
     li.className=(it.status==='playing'?'playing ':'')+(it.status==='done'?'done ':'')+(it.vip?'vip':'');
-    li.innerHTML=`<div class="info"><div class="nm">${it.vip?'👑 ':''}${esc(it.nume)}</div><div class="sub">${it.date.d}.${it.date.m}${it.date.y?'.'+it.date.y:''} · ${esc(it.tema)}</div></div>
+    const avHtml=it.avatar?`<img class="q-av" src="${esc(it.avatar)}" alt="" onerror="this.style.display='none'">`:'';
+    li.innerHTML=`${avHtml}<div class="info"><div class="nm">${it.vip?'👑 ':''}${esc(it.nume)}</div><div class="sub">${it.date.d}.${it.date.m}${it.date.y?'.'+it.date.y:''} · ${esc(it.tema)}</div></div>
     <button class="sec sm" data-act="play">▶</button><button class="sec sm" data-act="del">✕</button>`;
     li.querySelector('[data-act=play]').onclick=()=>playItem(it);
     li.querySelector('[data-act=del]').onclick=()=>{queue.splice(idx,1);renderQueue()};
@@ -915,12 +1006,14 @@ async function playItem(it){
   clearTimeout(nextTimer);
   stopSpeech();
   playing=true;
+  updateGoldenStandby();
   queue.forEach(x=>{if(x.status==='playing')x.status='wait'});
   it.status='playing';
   renderQueue();
 
   const c=buildCtx(it);
   const metaStr=`${c.simbol} ${c.zodie} · ${c.element} · ${c.tema.toUpperCase()}${c.cifra?' · Cifra '+c.cifra:''}`;
+  setBoardAvatar(it.avatar||'');
   $('#tbWho').textContent=`${c.simbol} ${c.nume}`;
   $('#tbMeta').textContent=metaStr;
   $('#tbSource').textContent='Generare...';
@@ -937,7 +1030,7 @@ async function playItem(it){
     tbTxt.textContent='Se pregătește interpretarea...';
     const rSpansB=wrapWords(tbRid,'✨ Ghicitoare: '+qText);
     await speakText(qText,rSpansB);
-    if(speakAbort){playing=false;return}
+    if(speakAbort){playing=false;updateGoldenStandby();return}
     tbAns.textContent=`${c.simbol} ${c.zodie.toUpperCase()}`;
     tbAns.style.display='block';
     await new Promise(r=>setTimeout(r,1100));
@@ -947,7 +1040,7 @@ async function playItem(it){
   }
 
   const {text,via}=await genPromise;
-  if(speakAbort){playing=false;return}
+  if(speakAbort){playing=false;updateGoldenStandby();return}
   $('#tbSource').textContent=via;
   $('#tbStatus').textContent='Se citește mesajul...';
 
@@ -957,6 +1050,7 @@ async function playItem(it){
   spansB.forEach(s=>{s.classList.remove('cu');s.classList.add('sp')});
   it.status='done';
   playing=false;
+  updateGoldenStandby();
   $('#tbStatus').textContent='Citire finalizată';
   renderQueue();
 
@@ -968,7 +1062,11 @@ async function playItem(it){
 function playNext(){
   const next=queue.find(x=>x.status==='wait');
   if(next)playItem(next);
-  else $('#tbStatus').textContent='Coada este goală';
+  else{
+    playing=false;
+    updateGoldenStandby();
+    $('#tbStatus').textContent='Coada este goală';
+  }
 }
 
 function enqueue(user,rawText,opts={}){
@@ -989,7 +1087,7 @@ function enqueue(user,rawText,opts={}){
     else if(low.includes('bani')||low.includes('carier'))tema='bani';
     else if(low.includes('tarot'))tema='tarot';
   }
-  const item={id:now+Math.random(),nume:user||'Spectator',date:dt,tema,nivel:opts.nivel||S.chatNivel||3,vip:isVip,status:'wait'};
+  const item={id:now+Math.random(),nume:user||'Spectator',avatar:opts.avatar||'',date:dt,tema,nivel:opts.nivel||S.chatNivel||3,vip:isVip,status:'wait'};
   if(queue.filter(x=>x.status==='wait').length>=(Number(S.maxQueue)||40)){
     const dropIdx=queue.findIndex(x=>x.status==='wait'&&!x.vip);
     if(dropIdx>=0)queue.splice(dropIdx,1);
@@ -1032,7 +1130,8 @@ function connectWs(){
         if(evName==='chat'){
           const user=d.nickname||d.uniqueId||d.user||'Spectator';
           const text=d.comment||d.text||'';
-          enqueue(user,text);
+          const avatar=extractAvatar(d)||extractAvatar(msg);
+          enqueue(user,text,{avatar});
         }else if(evName==='gift'){
           const user=d.nickname||d.uniqueId||d.user||'Spectator';
           vipMap.set(user,Date.now()+(Number(S.vipMinutes)||10)*60000);
@@ -1051,9 +1150,9 @@ function disconnectWs(){
 
 window.addEventListener('message',ev=>{
   const m=ev.data;if(!m||typeof m!=='object')return;
-  if(m.type==='arcana-chat')enqueue(m.user||'Spectator',m.text||'');
+  if(m.type==='arcana-chat')enqueue(m.user||'Spectator',m.text||'',{avatar:extractAvatar(m)});
   else if(m.type==='arcana-gift'){vipMap.set(m.user||'Spectator',Date.now()+(Number(S.vipMinutes)||10)*60000);logEvt(`👑 VIP (postMessage): ${m.user}`)}
-  else if(m.type==='arcana-cmd'){if(m.cmd==='next')playNext();else if(m.cmd==='stop'){stopSpeech();playing=false}}
+  else if(m.type==='arcana-cmd'){if(m.cmd==='next')playNext();else if(m.cmd==='stop'){stopSpeech();playing=false;updateGoldenStandby()}}
 });
 
 /* ================= EVENIMENTE UI ================= */
@@ -1077,10 +1176,10 @@ $('#bNow').onclick=()=>{
   if(!enqueue($('#nume').value.trim()||'Spectator',$('#dataInput').value,{manual:true,now:true,tema:$('#tema').value,nivel:+$('#nivel').value}))
     toast('Data introdusă nu este validă!');
 };
-$('#bStop').onclick=$('#bStop2').onclick=$('#bStop3').onclick=()=>{clearTimeout(nextTimer);stopSpeech();playing=false;renderQueue()};
+$('#bStop').onclick=$('#bStop2').onclick=$('#bStop3').onclick=()=>{clearTimeout(nextTimer);stopSpeech();playing=false;updateGoldenStandby();renderQueue()};
 $('#bNext').onclick=()=>playNext();
 $('#bClearDone').onclick=()=>{queue=queue.filter(x=>x.status!=='done');renderQueue()};
-$('#bClearAll').onclick=()=>{clearTimeout(nextTimer);stopSpeech();playing=false;queue=[];renderQueue()};
+$('#bClearAll').onclick=()=>{clearTimeout(nextTimer);stopSpeech();playing=false;updateGoldenStandby();queue=[];renderQueue()};
 
 $('#bPromptReset').onclick=()=>{S.systemPrompt=DEF_PROMPT;$('#sysPrompt').value=DEF_PROMPT;save()};
 $('#bAiTest').onclick=async()=>{
