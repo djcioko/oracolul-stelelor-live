@@ -11,22 +11,29 @@ body[data-v=emerald]{--a:#5eead4;--b:#34d399}
 body[data-v=ruby]{--a:#ff6b81;--b:#ffb199}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body.overlay{background:transparent}
 
-/* LAYOUT 3 COLOANE: 1. Control Board | 2. Text Generare | 3. Scenă Verticală (Foto Întreagă Sus + Text Jos) */
-.app{display:grid;grid-template-columns:minmax(310px,410px) minmax(260px,350px) 1fr;height:100vh;overflow:hidden}
+/* LAYOUT 3 COLOANE: 1. Control Board | 2. Text Generare | 3. Cadru Liber Foto/Clip */
+.app{display:grid;grid-template-columns:minmax(310px,400px) minmax(280px,380px) 1fr;height:100vh;overflow:hidden}
 .panel{background:var(--pn);overflow-y:auto;border-right:1px solid #2a2347;display:flex;flex-direction:column}
 .text-board{background:#100c20;border-right:1px solid #2a2347;display:flex;flex-direction:column;padding:14px;overflow-y:auto}
 .text-board-hdr{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2a2347;margin-bottom:12px}
 .text-board-hdr h2{margin:0;font-size:13px;letter-spacing:.08em;color:var(--a);text-transform:uppercase}
-.tb-box{background:var(--pn2);border:1px solid #2a2347;border-radius:12px;padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.tb-who{font-size:18px;font-weight:800;color:var(--tx)}
-.tb-meta{font-size:12px;color:var(--a);margin:4px 0 12px}
-.tb-riddle{font-style:italic;color:var(--wr);font-size:13px;margin-bottom:10px;padding:8px;background:rgba(251,191,36,.08);border-radius:8px;display:none}
-.tb-text{font-size:15px;line-height:1.6;color:var(--tx);white-space:pre-wrap;flex:1}
-.tb-text span.cu{color:var(--b);font-weight:700}
-.tb-text span.sp{color:#fff}
-.tb-status{margin-top:12px;padding-top:10px;border-top:1px solid #2a2347;font-size:12px;color:var(--mu)}
+.tb-box{background:var(--pn2);border:1px solid #2a2347;border-radius:12px;padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.tb-who{font-size:19px;font-weight:800;color:var(--tx)}
+.tb-meta{font-size:12px;color:var(--a);margin-top:2px}
+.tb-const{height:110px;margin:6px 0}
+.tb-const svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px var(--a))}
+.tb-const line{stroke:var(--a);stroke-width:.9;stroke-linecap:round;opacity:.9}
+.tb-const circle{fill:#fff;transform-box:fill-box;transform-origin:center}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.5)}}
+@keyframes pp{from{opacity:0;transform:scale(0)}}
+.tb-riddle{font-style:italic;color:var(--wr);font-size:13px;margin-bottom:8px;padding:8px;background:rgba(251,191,36,.08);border-radius:8px;display:none}
+.tb-ans{font-size:20px;font-weight:800;color:var(--a);margin:6px 0;display:none}
+.tb-text{font-size:15px;line-height:1.6;color:var(--tx);white-space:pre-wrap}
+.tb-text span.cu,.tb-riddle span.cu{color:var(--b);font-weight:700}
+.tb-text span.sp,.tb-riddle span.sp{color:#fff}
+.tb-status{padding-top:10px;border-top:1px solid #2a2347;font-size:12px;color:var(--mu)}
 
 .top{padding:12px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--pn);z-index:5;border-bottom:1px solid #2a2347}
 .top h1{font-size:15px;margin:0;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.08em}
@@ -58,55 +65,39 @@ pre{background:#0f0b1f;padding:10px;border-radius:8px;overflow:auto;font-size:11
 h3{margin:16px 0 4px;font-size:13px;color:var(--a)}
 p.h{color:var(--mu);font-size:12px;margin:4px 0}
 
-/* COLOANA 3: PREVIEW & BUTOANE FULLSCREEN / POPUP */
-.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 12px;overflow:hidden;position:relative;background:repeating-conic-gradient(#120d22 0 25%,#0e0a1b 0 50%) 0 0/24px 24px}
-.stage-toolbar{display:flex;gap:8px;margin-bottom:6px;z-index:10}
-.stage-toolbar button{background:rgba(20,16,38,.92);color:var(--tx);border:1px solid var(--a);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+/* COLOANA 3: DOAR POZA/CLIP LIBERĂ, FĂRĂ TEXT SUB EA */
+.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 14px;overflow:hidden;position:relative;background:#090614}
+.stage-toolbar{display:flex;gap:8px;margin-bottom:8px;z-index:10;flex-wrap:wrap;justify-content:center}
+.stage-toolbar button{background:rgba(20,16,38,.92);color:var(--tx);border:1px solid var(--a);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
 .stage-toolbar button:hover{background:var(--a);color:#150d2b}
 
-/* STAGE VERTICAL: POZA ÎNTREAGĂ SUS + TEXTUL DEDESUBT (FĂRĂ SĂ TAIE DIN POZĂ) */
-.stage{container-type:inline-size;position:relative;height:min(90vh,calc(100% - 36px));aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0b0719;display:flex;flex-direction:column;border:1px solid #2a2347}
-body.overlay .stage{position:fixed;inset:0;width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;border:0}
-body.overlay .panel,body.overlay .text-board,body.overlay .stage-toolbar{display:none}
-body.overlay .app{display:block}
-body.overlay .preview{padding:0;background:transparent}
+.media-stage{position:relative;flex:1;width:100%;max-width:680px;min-height:0;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#24134e 0,#070510 80%);border:1px solid #2a2347;display:flex;align-items:center;justify-content:center}
+.media-content{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-origin:center center;transition:transform .08s ease-out}
+.media-content img,.media-content video{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;display:none}
+.media-stage.fit-cover .media-content img,.media-stage.fit-cover .media-content video{object-fit:cover}
+.media-content img.active,.media-content video.active{display:block}
+.media-empty{color:var(--mu);font-size:13px;text-align:center;padding:16px}
+.media-stage.has-media .media-empty{display:none}
 
-/* CADRUL 1 (SUS): POZA / GIF / VIDEO VIZIBILĂ ÎNTREAGĂ, FĂRĂ TEXT PESTE EA */
-.media-pane{position:relative;width:100%;flex:1 1 auto;min-height:0;overflow:hidden;background:radial-gradient(120% 85% at 50% 15%,#261552 0,#090614 80%);display:flex;align-items:center;justify-content:center}
-.media-pane img,.media-pane video{width:100%;height:100%;object-fit:contain;object-position:center center;display:none}
-.media-pane.fit-cover img,.media-pane.fit-cover video{object-fit:cover;object-position:center top}
-.media-pane.has-media img.active,.media-pane.has-media video.active{display:block}
+.media-stage:fullscreen{width:100vw;height:100vh;max-width:none;border-radius:0;border:0;background:#000}
 
-/* CADRUL 2 (JOS): TEXTUL CITIT DEDEUSBTUL POZEI */
-.text-pane{position:relative;width:100%;flex:0 0 auto;background:#0d081e;border-top:1px solid rgba(179,136,255,.3);padding:3cqw 4.5cqw 7cqw;display:flex;flex-direction:column;justify-content:center;z-index:2}
-.card{background:rgba(20,13,46,.95);border:1.5px solid var(--a);border-radius:4cqw;padding:3.6cqw;position:relative;opacity:0;transform:translateY(3cqw) scale(.98);transition:.4s cubic-bezier(.2,.9,.3,1);box-shadow:0 0 5cqw -2cqw var(--b);display:none}
-.card.show{display:block;opacity:1;transform:none}
-.who{font-size:5.6cqw;font-weight:800;text-align:center;word-break:break-word}
-.meta{font-size:3.1cqw;text-align:center;color:var(--a);margin:.6cqw 0 2.2cqw;letter-spacing:.06em}
-.txt{font-size:4cqw;line-height:1.34;text-align:center}
-.txt span,.rid span{transition:color .2s,opacity .2s;opacity:.85}
-.txt span.sp,.rid span.sp{opacity:1;color:#fff}.txt span.cu,.rid span.cu{color:var(--b);text-shadow:0 0 3cqw var(--b);opacity:1}
-.idle{text-align:center;font-size:4.2cqw;font-weight:700;color:var(--a);animation:pu 2.4s infinite;display:none;padding:1.5cqw 0}
-.idle.show{display:block}
-@keyframes pu{50%{opacity:.5}}
-.next{position:absolute;left:0;right:0;bottom:2cqw;text-align:center;font-size:2.9cqw;color:var(--mu)}
-.const{height:20cqw;margin:-.5cqw 0 1.5cqw}
-.const svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 1.4cqw var(--a))}
-.const line{stroke:var(--a);stroke-width:.9;stroke-linecap:round;opacity:.9}
-.const circle{fill:#fff;transform-box:fill-box;transform-origin:center}
-@keyframes dr{to{stroke-dashoffset:0}}
-@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.5)}}
-@keyframes pp{from{opacity:0;transform:scale(0)}}
-.rid{font-size:4cqw;line-height:1.3;text-align:center;font-style:italic;display:none}
-.ans{font-size:7cqw;font-weight:800;text-align:center;color:var(--a);text-shadow:0 0 4cqw var(--b);display:none;margin:.8cqw 0}
-.ans.pop{animation:ansPop .7s cubic-bezier(.2,1.6,.4,1)}
-@keyframes ansPop{from{transform:scale(.2);opacity:0}}
-.toast{position:absolute;left:4cqw;right:4cqw;top:4cqw;background:#3b1020;color:#ffd6dc;border:1px solid var(--er);border-radius:3cqw;padding:3cqw;font-size:3.4cqw;opacity:0;pointer-events:none;transition:.3s;z-index:9}
+.toast{position:fixed;right:16px;bottom:16px;background:#3b1020;color:#ffd6dc;border:1px solid var(--er);border-radius:8px;padding:10px 14px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
 .toast.show{opacity:1}
 
-/* FULLSCREEN STAGE */
-.stage:fullscreen{width:100vw;height:100vh;max-width:none;border-radius:0;border:0}
-@media(max-width:1100px){.app{grid-template-columns:1fr;height:auto;overflow:auto}.panel,.text-board{max-height:none;border-right:0;border-bottom:1px solid #2a2347}.preview{height:94vh}}
+/* MOD POP-UP FEREASTRĂ: POZA URCATĂ + SCALARE LIBERĂ */
+body.popup-mode{overflow:hidden;background:#070510}
+body.popup-mode .app{display:block;height:100vh}
+body.popup-mode .panel,body.popup-mode .text-board,body.popup-mode .preview .stage-toolbar{display:none}
+body.popup-mode .preview{width:100vw;height:100vh;padding:0;background:#070510}
+body.popup-mode .media-stage{width:100vw;height:100vh;max-width:none;border-radius:0;border:0}
+.popup-controls{display:none}
+body.popup-mode .popup-controls{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;background:rgba(16,12,32,.85);backdrop-filter:blur(8px);border:1px solid rgba(179,136,255,.35);border-radius:10px;padding:6px 10px;gap:10px;align-items:center;opacity:.25;transition:opacity .2s}
+body.popup-mode .popup-controls:hover{opacity:1}
+body.popup-mode .popup-controls label{margin:0;white-space:nowrap;font-size:11px;color:var(--tx)}
+body.popup-mode .popup-controls input[type=range]{width:130px}
+body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{width:auto;padding:4px 8px;font-size:11px}
+
+@media(max-width:1100px){.app{grid-template-columns:1fr;height:auto;overflow:auto}.panel,.text-board{max-height:none;border-right:0;border-bottom:1px solid #2a2347}.preview{height:75vh}}
 </style>
 </head>
 <body data-v="violet">
@@ -200,31 +191,31 @@ body.overlay .preview{padding:0;background:transparent}
 
   <!-- ASPECT / DATE -->
   <div class="tab" id="t6">
-    <h3>🖼️ Imagine / GIF / Video Astroloagă (Vizibilă Întreagă)</h3>
+    <h3>🖼️ Upload Poză / GIF / Clip Astroloagă</h3>
     <p class="h">Acceptă: <b>PNG, JPG, GIF, SVG, WEBP</b> și <b>MP4, WEBM</b>.</p>
     <input type="file" id="astroMediaFile" accept=".png,.jpg,.jpeg,.gif,.svg,.webp,.mp4,.webm,image/*,video/mp4,video/webm">
     <div class="row" style="margin-top:8px">
       <div>
-        <label>Mod încadrare poză</label>
-        <select data-k="mediaMode" id="mediaMode">
-          <option value="contain">Întreagă (fără tăiere)</option>
-          <option value="cover">Umple cadrul (poate tăia)</option>
-        </select>
+        <label>Scalare liberă (<span id="vScale">100%</span>)</label>
+        <input type="range" data-k="mediaScale" id="mediaScale" min="0.4" max="2.5" step="0.05">
       </div>
       <div>
-        <label>Înălțime zonă text jos (%)</label>
-        <input type="range" data-k="textHeightPct" id="textHeightPct" min="14" max="42" step="1">
+        <label>Încadrare</label>
+        <select data-k="mediaMode" id="mediaMode">
+          <option value="contain">Întreagă (fără tăiere)</option>
+          <option value="cover">Umple cadrul</option>
+        </select>
       </div>
     </div>
     <div class="btns">
-      <button class="sec" id="bMediaClear">Șterge foto/video</button>
+      <button class="sec" id="bScaleReset">Reset scalare (100%)</button>
+      <button class="sec" id="bMediaClear">Șterge foto/clip</button>
       <button class="sec" id="bPopup2">❐ Deschide Pop-up</button>
     </div>
     <p class="h" id="mediaMsg"></p>
 
-    <h3>🎨 Aspect Overlay</h3>
-    <label>Temă vizuală overlay</label><select data-k="visual" id="visSel"><option value="violet">Violet mistic</option><option value="gold">Aur</option><option value="emerald">Smarald</option><option value="ruby">Rubin</option></select>
-    <label>Text când coada e goală (jos)</label><input data-k="idleText">
+    <h3>🎨 Temă culori</h3>
+    <label>Temă vizuală</label><select data-k="visual" id="visSel"><option value="violet">Violet mistic</option><option value="gold">Aur</option><option value="emerald">Smarald</option><option value="ruby">Rubin</option></select>
     <h3>Texte custom (JSON / CSV)</h3>
     <p class="h" id="dbInfo"></p>
     <input type="file" id="dbFile" accept=".json,.csv,.txt">
@@ -232,13 +223,13 @@ body.overlay .preview{padding:0;background:transparent}
     <h3>Setări & backup</h3>
     <div class="chk"><input type="checkbox" id="expKey"><label style="margin:0;color:var(--tx)" for="expKey">Include cheia API în export</label></div>
     <div class="btns"><button class="sec" id="bExp">Export setări JSON</button><button class="sec" id="bImp">Import setări JSON</button><input type="file" id="impFile" accept=".json" style="display:none"></div>
-    <p class="h">Setările se salvează automat în browser (localStorage).</p>
+    <p class="h">Setările și fișierele se salvează automat în browser.</p>
   </div>
 
   <!-- AJUTOR -->
   <div class="tab" id="t7">
-    <h3>Conectare OBS Studio</h3>
-    <p class="h">1) Adaugă o sursă <b>Browser</b>. 2) URL: adresa acestui fișier + <code>?overlay=1</code> (ex. <code>https://djcioko.github.io/oracolul-stelelor-live/?overlay=1</code>). 3) Lățime 1080, Înălțime 1920 (sau 540×960). 4) Bifează „Control audio prin OBS” dacă vrei vocea în stream.</p>
+    <h3>Conectare OBS Studio / Pop-up</h3>
+    <p class="h">Apasă <b>❐ Pop-up Fereastră</b> pentru a deschide fereastra cu poza/clipul urcat. Poți redimensiona fereastra liber și ajusta scalarea din bara de jos a ferestrei pop-up sau din tab-ul <b>Aspect/Date</b>.</p>
     <h3>Conectare TikFinity</h3>
     <p class="h">Pornește TikFinity, conectează-te la LIVE, apoi în tab-ul <b>Live</b> apasă Conectează (ws://localhost:21213/). Evenimentele <code>chat</code> intră în coadă dacă conțin o dată validă, iar <code>gift</code> acordă prioritate VIP utilizatorului.</p>
     <h3>Alte surse (postMessage)</h3>
@@ -251,7 +242,7 @@ window.postMessage({type:'arcana-cmd', cmd:'next'|'stop'}, '*');</pre>
   </div>
 </div>
 
-<!-- COLOANA 2: TEXT GENERARE -->
+<!-- COLOANA 2: TEXT GENERARE (TOT TEXTUL CITIT AICI) -->
 <div class="text-board">
   <div class="text-board-hdr">
     <h2>📜 Text Generare</h2>
@@ -261,74 +252,87 @@ window.postMessage({type:'arcana-cmd', cmd:'next'|'stop'}, '*');</pre>
     <div>
       <div class="tb-who" id="tbWho">Nicio citire activă</div>
       <div class="tb-meta" id="tbMeta">Scrie o dată în chat sau în panoul Manual</div>
+      <div class="tb-const" id="tbConst"></div>
       <div class="tb-riddle" id="tbRiddle"></div>
+      <div class="tb-ans" id="tbAns"></div>
       <div class="tb-text" id="tbText">Aici va apărea textul generat pentru spectator, sincronizat cuvânt cu cuvânt cu vocea astroloagei...</div>
     </div>
     <div class="tb-status" id="tbStatus">Gata de citire</div>
   </div>
 </div>
 
-<!-- COLOANA 3: SCENĂ VERTICALĂ (SUS: POZA ÎNTREAGĂ FĂRĂ TEXT PESTE EA | JOS: TEXTUL CITIT) -->
+<!-- COLOANA 3: DOAR POZA/CLIP LIBERĂ, FĂRĂ TEXT SUB EA -->
 <div class="preview">
   <div class="stage-toolbar">
     <button type="button" id="bFullScreen">⛶ Full Screen</button>
     <button type="button" id="bPopup">❐ Pop-up Fereastră</button>
   </div>
-  <div class="stage" id="stage">
-    <!-- CADRU 1 (SUS): POZA / GIF / VIDEO VIZIBILĂ ÎNTREAGĂ, FĂRĂ TEXT PESTE EA -->
-    <div class="media-pane" id="mediaPane">
+  <div class="media-stage" id="mediaStage">
+    <div class="media-empty">Încarcă o poză, GIF sau clip video din tab-ul <b>Aspect/Date</b></div>
+    <div class="media-content" id="mediaContent">
       <img id="astroImg" alt="Astroloagă">
       <video id="astroVid" autoplay loop muted playsinline></video>
     </div>
-
-    <!-- CADRU 2 (JOS): TEXTUL CITIT SUB POZĂ -->
-    <div class="text-pane" id="textPane">
-      <div class="idle show" id="idle"></div>
-      <div class="card" id="card">
-        <div class="const" id="const"></div>
-        <div class="who" id="who"></div>
-        <div class="meta" id="meta"></div>
-        <div class="rid" id="rid"></div>
-        <div class="ans" id="ans"></div>
-        <div class="txt" id="txt"></div>
-      </div>
-      <div class="next" id="next"></div>
-    </div>
-
-    <div class="toast" id="toast"></div>
   </div>
 </div>
 
 </div>
+
+<!-- CONTROALE SCALARE LIBERĂ ÎN POP-UP -->
+<div class="popup-controls" id="popupControls">
+  <label for="popScale">Scalare (<span id="popScaleVal">100%</span>)</label>
+  <input type="range" id="popScale" min="0.4" max="2.5" step="0.05" value="1">
+  <select id="popMode">
+    <option value="contain">Întreagă</option>
+    <option value="cover">Umple</option>
+  </select>
+  <button type="button" id="popReset">100%</button>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=new URLSearchParams(location.search);
-const OVERLAY=P.get('overlay')==='1';
-if(OVERLAY)document.body.classList.add('overlay');
+const IS_POPUP=P.get('popup')==='1'||P.get('overlay')==='1';
+if(IS_POPUP)document.body.classList.add('popup-mode');
 
 /* ================= SETĂRI + PERSISTENȚĂ ================= */
 const LS='arcana-live-ai-v1';
 const LS_MEDIA='arcana-astro-media-v1';
 const DEF_PROMPT='Ești Oracolul Stelelor, o ghidă astrologică caldă și misterioasă care vorbește în limba română în timpul unui live. Spectator: {nume}. Data nașterii: {zi}.{luna} {an}. Zodie: {zodie} (element: {element}). Temă: {tema}. Energia zilei de naștere: {nuanta}. Cifra destinului: {cifra}. Carte tarot (doar dacă tema e tarot): {carte}. Scrie exact {propozitii} propoziții scurte, pozitive, personalizate, la persoana a doua, fără liste, fără emoji, fără markdown, fără promisiuni certe medicale, financiare sau juridice. Scrie pentru a fi rostit cu voce tare: propoziții scurte, cu virgule și puncte de suspensie pentru pauze, într-un ton blând, misterios și cald, ca o astroloagă.';
-const DEF={nume:'',dataInput:'',tema:'general',nivel:3,defaultTema:'general',chatNivel:3,source:'hybrid',groqKey:'',model:'llama-3.3-70b-versatile',temperature:.8,propozitii:3,timeoutMs:6000,systemPrompt:DEF_PROMPT,preferCustom:true,riddle:true,ttsEngine:'browser',geminiKey:'',geminiModel:'gemini-3.8-flash-tts',geminiVoice:'Sulafat',geminiStyle:'Say in a slow, mysterious and warm voice, like a fortune teller reading the stars by candlelight, with soft pauses and gentle emphasis on key words',autoNext:true,pauseMs:2000,maxQueue:40,autoSpeak:true,voiceURI:'',rate:1,pitch:1,volume:1,ttsExtUrl:'',wsUrl:'ws://localhost:21213/',wsAuto:false,cooldown:60,vipMinutes:10,requireYear:false,visual:'violet',idleText:'SCRIE DATA NAȘTERII ÎN CHAT ✨',mediaMode:'contain',textHeightPct:22,customDB:{}};
+const DEF={nume:'',dataInput:'',tema:'general',nivel:3,defaultTema:'general',chatNivel:3,source:'hybrid',groqKey:'',model:'llama-3.3-70b-versatile',temperature:.8,propozitii:3,timeoutMs:6000,systemPrompt:DEF_PROMPT,preferCustom:true,riddle:true,ttsEngine:'browser',geminiKey:'',geminiModel:'gemini-3.8-flash-tts',geminiVoice:'Sulafat',geminiStyle:'Say in a slow, mysterious and warm voice, like a fortune teller reading the stars by candlelight, with soft pauses and gentle emphasis on key words',autoNext:true,pauseMs:2000,maxQueue:40,autoSpeak:true,voiceURI:'',rate:1,pitch:1,volume:1,ttsExtUrl:'',wsUrl:'ws://localhost:21213/',wsAuto:false,cooldown:60,vipMinutes:10,requireYear:false,visual:'violet',mediaMode:'contain',mediaScale:1,customDB:{}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
 if(typeof S.systemPrompt==='string')S.systemPrompt=S.systemPrompt.replace('Ești ARCANA,','Ești Oracolul Stelelor,');
 if(P.get('ws')){S.wsUrl=P.get('ws');S.wsAuto=true}
 if(P.get('theme'))S.visual=P.get('theme');
+
+const bcSync=('BroadcastChannel' in window)?new BroadcastChannel('oracol_sync_channel'):null;
+
 let saveT=null;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}},250)}
+function save(){
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{
+    try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+    if(bcSync)bcSync.postMessage({type:'settings-update',payload:{visual:S.visual,mediaMode:S.mediaMode,mediaScale:S.mediaScale}});
+  },120);
+}
+
 function applyVisual(){
   document.body.dataset.v=S.visual;
-  $('#idle').textContent=S.idleText;
-  const pane=$('#mediaPane');
-  if(pane)pane.classList.toggle('fit-cover',S.mediaMode==='cover');
-  const th=Math.max(14,Math.min(42,Number(S.textHeightPct)||22));
-  if($('#textPane'))$('#textPane').style.flexBasis=th+'%';
+  const stage=$('#mediaStage'),content=$('#mediaContent');
+  if(stage)stage.classList.toggle('fit-cover',S.mediaMode==='cover');
+  const sc=Math.max(0.4,Math.min(2.5,Number(S.mediaScale)||1));
+  if(content)content.style.transform=`scale(${sc})`;
+  if($('#vScale'))$('#vScale').textContent=Math.round(sc*100)+'%';
+  if($('#popScale'))$('#popScale').value=sc;
+  if($('#popScaleVal'))$('#popScaleVal').textContent=Math.round(sc*100)+'%';
+  if($('#popMode'))$('#popMode').value=S.mediaMode||'contain';
 }
+
 function bindAll(){
   $$('[data-k]').forEach(el=>{
     const k=el.dataset.k;
@@ -341,84 +345,195 @@ function bindAll(){
   $('#vR').textContent=S.rate;$('#vP').textContent=S.pitch;
 }
 
-/* ================= MEDIA ASTROLOG (PNG / JPG / GIF / SVG / WEBP / MP4 / WEBM) ================= */
+/* ================= MEDIA ASTROLOG PERSISTENT (INDEXEDDB + LOCALSTORAGE + BROADCAST) ================= */
 let activeObjectUrl=null;
+
+function openMediaDb(){
+  return new Promise((resolve,reject)=>{
+    if(!('indexedDB' in window))return reject(new Error('No IndexedDB'));
+    const req=indexedDB.open('OracolAstroMediaDB',1);
+    req.onupgradeneeded=()=>{
+      const db=req.result;
+      if(!db.objectStoreNames.contains('media'))db.createObjectStore('media');
+    };
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+
+async function idbSetMedia(record){
+  try{
+    const db=await openMediaDb();
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction('media','readwrite');
+      tx.objectStore('media').put(record,'active');
+      tx.oncomplete=resolve;
+      tx.onerror=()=>reject(tx.error);
+    });
+  }catch(e){}
+}
+
+async function idbGetMedia(){
+  try{
+    const db=await openMediaDb();
+    return await new Promise((resolve,reject)=>{
+      const tx=db.transaction('media','readonly');
+      const req=tx.objectStore('media').get('active');
+      req.onsuccess=()=>resolve(req.result||null);
+      req.onerror=()=>reject(req.error);
+    });
+  }catch(e){return null}
+}
+
+async function idbClearMedia(){
+  try{
+    const db=await openMediaDb();
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction('media','readwrite');
+      tx.objectStore('media').delete('active');
+      tx.oncomplete=resolve;
+      tx.onerror=()=>reject(tx.error);
+    });
+  }catch(e){}
+}
+
 function renderAstroMedia(mediaObj){
-  const pane=$('#mediaPane'),img=$('#astroImg'),vid=$('#astroVid');
+  const stage=$('#mediaStage'),img=$('#astroImg'),vid=$('#astroVid');
+  if(!stage||!img||!vid)return;
+  if(activeObjectUrl){URL.revokeObjectURL(activeObjectUrl);activeObjectUrl=null}
   img.classList.remove('active');vid.classList.remove('active');
   vid.pause();vid.removeAttribute('src');img.removeAttribute('src');
-  pane.classList.remove('has-media');
-  if(!mediaObj||!mediaObj.src)return;
-  pane.classList.add('has-media');
+  stage.classList.remove('has-media');
+  if(!mediaObj)return;
+
+  let src='';
+  if(mediaObj.blob instanceof Blob){
+    activeObjectUrl=URL.createObjectURL(mediaObj.blob);
+    src=activeObjectUrl;
+  }else if(mediaObj.src){
+    src=mediaObj.src;
+  }
+  if(!src)return;
+
+  stage.classList.add('has-media');
   if(mediaObj.kind==='video'){
-    vid.src=mediaObj.src;
+    vid.src=src;
     vid.classList.add('active');
     vid.play().catch(()=>{});
   }else{
-    img.src=mediaObj.src;
+    img.src=src;
     img.classList.add('active');
   }
 }
-function loadSavedMedia(){
+
+if(bcSync){
+  bcSync.onmessage=async e=>{
+    if(!e.data)return;
+    if(e.data.type==='media-update'){
+      if(e.data.payload)renderAstroMedia(e.data.payload);
+      else{
+        const fromIdb=await idbGetMedia();
+        renderAstroMedia(fromIdb);
+      }
+    }else if(e.data.type==='settings-update'&&e.data.payload){
+      Object.assign(S,e.data.payload);
+      applyVisual();
+    }
+  };
+}
+
+async function loadSavedMedia(){
+  const fromIdb=await idbGetMedia();
+  if(fromIdb){
+    renderAstroMedia(fromIdb);
+    if($('#mediaMsg'))$('#mediaMsg').textContent=`Fișier activ: ${fromIdb.name||'media'}`;
+    return;
+  }
   try{
     const raw=localStorage.getItem(LS_MEDIA);
     if(raw){
       const parsed=JSON.parse(raw);
       renderAstroMedia(parsed);
-      if($('#mediaMsg'))$('#mediaMsg').textContent='Media salvat activ ('+(parsed.name||'fișier')+').';
+      if($('#mediaMsg'))$('#mediaMsg').textContent=`Fișier activ: ${parsed.name||'media'}`;
     }
   }catch(e){}
 }
-const bcMedia=('BroadcastChannel' in window)?new BroadcastChannel('oracol_media_sync'):null;
-if(bcMedia){
-  bcMedia.onmessage=e=>{
-    if(e.data&&e.data.type==='media-update')renderAstroMedia(e.data.payload);
-  };
-}
+
 window.addEventListener('storage',e=>{
   if(e.key===LS_MEDIA)loadSavedMedia();
   if(e.key===LS){try{Object.assign(S,JSON.parse(e.newValue||'{}'));applyVisual()}catch(err){}}
 });
 
-$('#astroMediaFile').onchange=e=>{
+$('#astroMediaFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  if(activeObjectUrl){URL.revokeObjectURL(activeObjectUrl);activeObjectUrl=null}
   const isVideo=f.type.startsWith('video/')||/\.(mp4|webm)$/i.test(f.name);
-  if(isVideo){
-    activeObjectUrl=URL.createObjectURL(f);
-    const payload={kind:'video',src:activeObjectUrl,name:f.name};
-    renderAstroMedia(payload);
-    if(bcMedia)bcMedia.postMessage({type:'media-update',payload});
-    $('#mediaMsg').textContent=`Video încărcat: ${f.name} (rulează în buclă).`;
-    return;
+  const kind=isVideo?'video':'image';
+  const record={kind,name:f.name,blob:f};
+  renderAstroMedia(record);
+  await idbSetMedia(record);
+
+  if(!isVideo){
+    const r=new FileReader();
+    r.onload=()=>{
+      try{localStorage.setItem(LS_MEDIA,JSON.stringify({kind:'image',name:f.name,src:r.result}))}catch(err){}
+    };
+    r.readAsDataURL(f);
+  }else{
+    try{localStorage.removeItem(LS_MEDIA)}catch(err){}
   }
-  const r=new FileReader();
-  r.onload=()=>{
-    const dataUrl=r.result;
-    const payload={kind:'image',src:dataUrl,name:f.name};
-    renderAstroMedia(payload);
-    try{
-      localStorage.setItem(LS_MEDIA,JSON.stringify(payload));
-      $('#mediaMsg').textContent=`Imagine/GIF salvată: ${f.name}`;
-    }catch(err){
-      $('#mediaMsg').textContent=`Afișat în sesiune (${f.name}), fișierul depășește limita de stocare a browserului.`;
-    }
-    if(bcMedia)bcMedia.postMessage({type:'media-update',payload});
-  };
-  r.readAsDataURL(f);
+
+  if($('#mediaMsg'))$('#mediaMsg').textContent=`Fișier încărcat: ${f.name}`;
+  if(bcSync)bcSync.postMessage({type:'media-update',payload:record});
 };
-$('#bMediaClear').onclick=()=>{
-  if(activeObjectUrl){URL.revokeObjectURL(activeObjectUrl);activeObjectUrl=null}
-  localStorage.removeItem(LS_MEDIA);
+
+$('#bMediaClear').onclick=async()=>{
+  await idbClearMedia();
+  try{localStorage.removeItem(LS_MEDIA)}catch(err){}
   renderAstroMedia(null);
   $('#astroMediaFile').value='';
-  $('#mediaMsg').textContent='Imaginea/video-ul a fost eliminat.';
-  if(bcMedia)bcMedia.postMessage({type:'media-update',payload:null});
+  if($('#mediaMsg'))$('#mediaMsg').textContent='Fișierul media a fost șters.';
+  if(bcSync)bcSync.postMessage({type:'media-update',payload:null});
 };
+
+$('#bScaleReset').onclick=()=>{
+  S.mediaScale=1;
+  if($('#mediaScale'))$('#mediaScale').value=1;
+  save();applyVisual();
+};
+
+/* CONTROALE SCALARE ÎN POP-UP + ROATA MOUSE-ULUI */
+if($('#popScale')){
+  $('#popScale').oninput=e=>{
+    S.mediaScale=parseFloat(e.target.value)||1;
+    save();applyVisual();
+  };
+}
+if($('#popMode')){
+  $('#popMode').onchange=e=>{
+    S.mediaMode=e.target.value;
+    save();applyVisual();
+  };
+}
+if($('#popReset')){
+  $('#popReset').onclick=()=>{
+    S.mediaScale=1;
+    save();applyVisual();
+  };
+}
+if($('#mediaStage')){
+  $('#mediaStage').addEventListener('wheel',e=>{
+    if(!IS_POPUP&&!document.fullscreenElement)return;
+    e.preventDefault();
+    const delta=e.deltaY<0?0.08:-0.08;
+    S.mediaScale=Math.max(0.4,Math.min(2.5,Number(((Number(S.mediaScale)||1)+delta).toFixed(2))));
+    if($('#mediaScale'))$('#mediaScale').value=S.mediaScale;
+    save();applyVisual();
+  },{passive:false});
+}
 
 /* FULLSCREEN & POPUP FEREASTRA */
 $('#bFullScreen').onclick=()=>{
-  const st=$('#stage');
+  const st=$('#mediaStage');
   if(!document.fullscreenElement){
     (st.requestFullscreen||st.webkitRequestFullscreen||st.msRequestFullscreen).call(st);
   }else{
@@ -427,8 +542,8 @@ $('#bFullScreen').onclick=()=>{
 };
 function openPopupStage(){
   const url=new URL(location.href);
-  url.searchParams.set('overlay','1');
-  window.open(url.toString(),'OracolulStelelorStage','width=450,height=800,menubar=no,toolbar=no,location=no,status=no,resizable=yes');
+  url.searchParams.set('popup','1');
+  window.open(url.toString(),'OracolulStelelorPopup','width=520,height=860,menubar=no,toolbar=no,location=no,status=no,resizable=yes');
 }
 $('#bPopup').onclick=openPopupStage;
 $('#bPopup2').onclick=openPopupStage;
@@ -536,7 +651,7 @@ Pești:{p:[[24,32],[34,50],[48,68],[64,52],[76,34],[66,26]],l:[[0,1],[1,2],[2,3]
 };
 
 function renderConstellation(zodie){
-  const box=$('#const');
+  const box=$('#tbConst');
   const data=CONSTELLATIONS[zodie];
   if(!data){box.innerHTML='';return}
   let svg='<svg viewBox="0 0 100 95">';
@@ -622,14 +737,13 @@ function stopSpeech(){
   if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
 }
 
-function highlightWords(spansStage,spansBoard,durationMs){
+function highlightWords(spansBoard,durationMs){
   clearInterval(wordTimer);
-  const total=spansStage.length;if(!total)return;
+  const total=spansBoard.length;if(!total)return;
   const start=performance.now();
   wordTimer=setInterval(()=>{
     const p=Math.min(1,(performance.now()-start)/Math.max(800,durationMs));
     const idx=Math.min(total-1,Math.floor(p*total));
-    spansStage.forEach((sp,i)=>{sp.classList.toggle('sp',i<idx);sp.classList.toggle('cu',i===idx)});
     spansBoard.forEach((sp,i)=>{sp.classList.toggle('sp',i<idx);sp.classList.toggle('cu',i===idx)});
     if(p>=1)clearInterval(wordTimer);
   },80);
@@ -649,7 +763,7 @@ function pcmToWavUrl(base64Pcm,sampleRate=24000){
   return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
 }
 
-async function speakGemini(text,spansStage,spansBoard){
+async function speakGemini(text,spansBoard){
   const key=(S.geminiKey||'').trim();
   if(!key)throw new Error('Lipsă cheie Gemini');
   const model=(S.geminiModel||'gemini-2.5-flash-preview-tts').trim();
@@ -685,7 +799,7 @@ async function speakGemini(text,spansStage,spansBoard){
     a.volume=Number(S.volume)??1;
     a.onloadedmetadata=()=>{
       const dur=(a.duration&&isFinite(a.duration)?a.duration*1000:text.length*65)/(a.playbackRate||1);
-      highlightWords(spansStage,spansBoard,dur);
+      highlightWords(spansBoard,dur);
     };
     a.onended=()=>{clearInterval(wordTimer);curAudio=null;resolve()};
     a.onerror=e=>{clearInterval(wordTimer);curAudio=null;reject(e)};
@@ -693,7 +807,7 @@ async function speakGemini(text,spansStage,spansBoard){
   });
 }
 
-async function speakExternal(text,spansStage,spansBoard){
+async function speakExternal(text,spansBoard){
   const res=await fetch(S.ttsExtUrl.trim(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
   if(!res.ok)throw new Error('TTS ext HTTP '+res.status);
   const blob=await res.blob();
@@ -702,16 +816,16 @@ async function speakExternal(text,spansStage,spansBoard){
     if(speakAbort)return resolve();
     const a=new Audio(url);curAudio=a;
     a.playbackRate=Number(S.rate)||1;a.volume=Number(S.volume)??1;
-    a.onloadedmetadata=()=>highlightWords(spansStage,spansBoard,(a.duration||text.length*0.065)*1000);
+    a.onloadedmetadata=()=>highlightWords(spansBoard,(a.duration||text.length*0.065)*1000);
     a.onended=()=>{clearInterval(wordTimer);curAudio=null;resolve()};
     a.onerror=reject;a.play().catch(reject);
   });
 }
 
-function speakBrowser(text,spansStage,spansBoard){
+function speakBrowser(text,spansBoard){
   return new Promise(resolve=>{
     if(speakAbort||!('speechSynthesis' in window)){
-      highlightWords(spansStage,spansBoard,text.length*65);
+      highlightWords(spansBoard,text.length*65);
       setTimeout(resolve,Math.min(9000,Math.max(2000,text.length*65)));
       return;
     }
@@ -727,36 +841,35 @@ function speakBrowser(text,spansStage,spansBoard){
     let wordIdx=0;
     u.onboundary=e=>{
       if(e.name==='word'){
-        spansStage.forEach((sp,i)=>{sp.classList.toggle('sp',i<wordIdx);sp.classList.toggle('cu',i===wordIdx)});
         spansBoard.forEach((sp,i)=>{sp.classList.toggle('sp',i<wordIdx);sp.classList.toggle('cu',i===wordIdx)});
         wordIdx++;
       }
     };
     const estMs=Math.max(2500,(text.length*65)/(u.rate||1));
-    highlightWords(spansStage,spansBoard,estMs);
+    highlightWords(spansBoard,estMs);
     u.onend=()=>{clearInterval(wordTimer);resolve()};
     u.onerror=()=>{clearInterval(wordTimer);resolve()};
     speechSynthesis.speak(u);
   });
 }
 
-async function speakText(text,spansStage=[],spansBoard=[]){
+async function speakText(text,spansBoard=[]){
   speakAbort=false;
   if(!S.autoSpeak){
-    highlightWords(spansStage,spansBoard,Math.max(3000,text.length*55));
+    highlightWords(spansBoard,Math.max(3000,text.length*55));
     await new Promise(r=>setTimeout(r,Math.max(3000,text.length*55)));
     return;
   }
   if(S.ttsExtUrl&&S.ttsExtUrl.trim()){
-    try{await speakExternal(text,spansStage,spansBoard);return}catch(e){}
+    try{await speakExternal(text,spansBoard);return}catch(e){}
   }
   if(S.ttsEngine==='gemini'&&S.geminiKey&&S.geminiKey.trim()){
-    try{await speakGemini(text,spansStage,spansBoard);return}catch(e){console.warn('Gemini TTS fallback:',e)}
+    try{await speakGemini(text,spansBoard);return}catch(e){console.warn('Gemini TTS fallback:',e)}
   }
-  await speakBrowser(text,spansStage,spansBoard);
+  await speakBrowser(text,spansBoard);
 }
 
-/* ================= MODUL 5: COADĂ + AFIȘARE SCENĂ & TEXT BOARD ================= */
+/* ================= MODUL 5: COADĂ + TEXT BOARD ================= */
 let queue=[],playing=false,nextTimer=null;
 const vipMap=new Map(),cdMap=new Map();
 
@@ -774,7 +887,6 @@ function logEvt(msg){
 function renderQueue(){
   const waiting=queue.filter(x=>x.status==='wait');
   $('#stQ').textContent=`coadă ${waiting.length}`;
-  $('#next').textContent=waiting.length?`Urmează: ${waiting.slice(0,3).map(x=>x.nume).join(', ')}${waiting.length>3?` (+${waiting.length-3})`:''}`:'';
   const ul=$('#qList');if(!ul)return;
   ul.innerHTML='';
   queue.forEach((it,idx)=>{
@@ -808,36 +920,29 @@ async function playItem(it){
   renderQueue();
 
   const c=buildCtx(it);
-  $('#idle').classList.remove('show');
-  const card=$('#card');
-  card.classList.add('show');
-
   const metaStr=`${c.simbol} ${c.zodie} · ${c.element} · ${c.tema.toUpperCase()}${c.cifra?' · Cifra '+c.cifra:''}`;
-  $('#who').textContent=c.nume;
-  $('#meta').textContent=metaStr;
   $('#tbWho').textContent=`${c.simbol} ${c.nume}`;
   $('#tbMeta').textContent=metaStr;
   $('#tbSource').textContent='Generare...';
   $('#tbStatus').textContent='Se compune citirea astrologică...';
 
   const genPromise=generateReading(c);
-  const ridEl=$('#rid'),ansEl=$('#ans'),txtEl=$('#txt'),tbRid=$('#tbRiddle'),tbTxt=$('#tbText');
+  const tbRid=$('#tbRiddle'),tbAns=$('#tbAns'),tbTxt=$('#tbText');
+  tbAns.style.display='none';
 
   if(S.riddle&&CONSTELLATIONS[c.zodie]){
     renderConstellation(c.zodie);
     const qText=CONSTELLATIONS[c.zodie].q;
-    ridEl.style.display='block';ansEl.style.display='none';txtEl.innerHTML='';
-    tbRid.style.display='block';tbRid.textContent='✨ Ghicitoare: '+qText;
+    tbRid.style.display='block';
     tbTxt.textContent='Se pregătește interpretarea...';
-    const rSpansS=wrapWords(ridEl,qText);
     const rSpansB=wrapWords(tbRid,'✨ Ghicitoare: '+qText);
-    await speakText(qText,rSpansS,rSpansB);
+    await speakText(qText,rSpansB);
     if(speakAbort){playing=false;return}
-    ansEl.textContent=`${c.simbol} ${c.zodie.toUpperCase()}`;
-    ansEl.style.display='block';ansEl.classList.remove('pop');void ansEl.offsetWidth;ansEl.classList.add('pop');
+    tbAns.textContent=`${c.simbol} ${c.zodie.toUpperCase()}`;
+    tbAns.style.display='block';
     await new Promise(r=>setTimeout(r,1100));
   }else{
-    $('#const').innerHTML='';ridEl.style.display='none';ansEl.style.display='none';
+    $('#tbConst').innerHTML='';
     tbRid.style.display='none';
   }
 
@@ -846,11 +951,9 @@ async function playItem(it){
   $('#tbSource').textContent=via;
   $('#tbStatus').textContent='Se citește mesajul...';
 
-  const spansS=wrapWords(txtEl,text);
   const spansB=wrapWords(tbTxt,text);
-  await speakText(text,spansS,spansB);
+  await speakText(text,spansB);
 
-  spansS.forEach(s=>{s.classList.remove('cu');s.classList.add('sp')});
   spansB.forEach(s=>{s.classList.remove('cu');s.classList.add('sp')});
   it.status='done';
   playing=false;
@@ -859,17 +962,13 @@ async function playItem(it){
 
   if(!speakAbort&&S.autoNext){
     nextTimer=setTimeout(()=>playNext(),Number(S.pauseMs)||2000);
-  }else if(!queue.some(x=>x.status==='wait')){
-    nextTimer=setTimeout(()=>{
-      if(!playing){card.classList.remove('show');$('#idle').classList.add('show')}
-    },4000);
   }
 }
 
 function playNext(){
   const next=queue.find(x=>x.status==='wait');
   if(next)playItem(next);
-  else{$('#card').classList.remove('show');$('#idle').classList.add('show')}
+  else $('#tbStatus').textContent='Coada este goală';
 }
 
 function enqueue(user,rawText,opts={}){
@@ -981,7 +1080,7 @@ $('#bNow').onclick=()=>{
 $('#bStop').onclick=$('#bStop2').onclick=$('#bStop3').onclick=()=>{clearTimeout(nextTimer);stopSpeech();playing=false;renderQueue()};
 $('#bNext').onclick=()=>playNext();
 $('#bClearDone').onclick=()=>{queue=queue.filter(x=>x.status!=='done');renderQueue()};
-$('#bClearAll').onclick=()=>{clearTimeout(nextTimer);stopSpeech();playing=false;queue=[];renderQueue();$('#card').classList.remove('show');$('#idle').classList.add('show')};
+$('#bClearAll').onclick=()=>{clearTimeout(nextTimer);stopSpeech();playing=false;queue=[];renderQueue()};
 
 $('#bPromptReset').onclick=()=>{S.systemPrompt=DEF_PROMPT;$('#sysPrompt').value=DEF_PROMPT;save()};
 $('#bAiTest').onclick=async()=>{
