@@ -149,8 +149,8 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
   <!-- MANUAL -->
   <div class="tab on" id="t1">
     <label>Nume spectator</label><input data-k="nume" id="nume" placeholder="ex: Maria">
-    <label>Dată (ZZ.LL, ZZ/LL, ZZ-LL, ZZ.LL.AAAA sau text liber: „sunt născută pe 14 mai 1995”)</label>
-    <input data-k="dataInput" id="dataInput" placeholder="14.05 sau 14.05.1995">
+    <label>Dată (ZZ.LL, lună: „februarie”, „martie”, „luna geb februarie” sau număr „05”)</label>
+    <input data-k="dataInput" id="dataInput" placeholder="14.05, februarie, martie sau 05">
     <div class="prev" id="prevInfo">—</div>
     <div class="row"><div><label>Temă</label><select data-k="tema" id="tema"><option value="general">General</option><option value="dragoste">Dragoste</option><option value="bani">Bani / Carieră</option><option value="tarot">Tarot</option></select></div>
     <div><label>Nivel analiză</label><select data-k="nivel" id="nivel"><option value="1">1 · Zodie + ziua curentă</option><option value="2">2 · Zi + Lună + Temă</option><option value="3">3 · Profil complet cu An</option></select></div></div>
@@ -219,7 +219,7 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
     <div><label>Nivel analiză chat</label><select data-k="chatNivel"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div></div>
     <div class="chk"><input type="checkbox" data-k="requireYear" id="ry"><label style="margin:0;color:var(--tx)" for="ry">Cere și anul nașterii în chat</label></div>
     <h3>Simulator chat</h3>
-    <div class="row"><input id="simUser" placeholder="utilizator" value="test_user"><input id="simText" placeholder="14.05 dragoste" style="flex:2"></div>
+    <div class="row"><input id="simUser" placeholder="utilizator" value="test_user"><input id="simText" placeholder="februarie, martie sau 05" style="flex:2"></div>
     <div class="btns"><button class="sec" id="bSim">Trimite comentariu</button><button class="sec" id="bSimGift">Simulează cadou</button></div>
     <div class="log" id="logBox">Jurnal evenimente…</div>
   </div>
@@ -268,12 +268,12 @@ body.popup-mode .popup-controls select,body.popup-mode .popup-controls button{wi
 
   <!-- AJUTOR -->
   <div class="tab" id="t7">
-    <h3>Conectare OBS Studio / Pop-up</h3>
+    <h3>Conectare Pop-up</h3>
     <p class="h">Apasă <b>❐ Pop-up Fereastră</b> pentru a deschide fereastra cu poza/clipul urcat. Poți redimensiona fereastra liber și ajusta scalarea din bara de jos a ferestrei pop-up sau din tab-ul <b>Aspect/Date</b>.</p>
     <h3>Conectare TikFinity</h3>
-    <p class="h">Pornește TikFinity, conectează-te la LIVE, apoi în tab-ul <b>Live</b> apasă Conectează (ws://localhost:21213/). Evenimentele <code>chat</code> intră în coadă dacă conțin o dată validă, iar <code>gift</code> acordă prioritate VIP utilizatorului.</p>
+    <p class="h">Pornește TikFinity, conectează-te la LIVE, apoi în tab-ul <b>Live</b> apasă Conectează (ws://localhost:21213/). Evenimentele <code>chat</code> intră în coadă dacă conțin o dată, lună (ex. <code>februarie</code>, <code>martie</code>) sau număr (ex. <code>05</code>), iar <code>gift</code> acordă prioritate VIP utilizatorului.</p>
     <h3>Alte surse (postMessage)</h3>
-<pre>window.postMessage({type:'arcana-chat', user:'Ana', text:'14.05.1995 bani', avatar:'https://...'}, '*');
+<pre>window.postMessage({type:'arcana-chat', user:'Ana', text:'februarie bani', avatar:'https://...'}, '*');
 window.postMessage({type:'arcana-gift', user:'Ana', diamonds:5}, '*');
 window.postMessage({type:'arcana-cmd', cmd:'next'|'stop'}, '*');</pre>
     <h3>Șablon JSON texte custom</h3>
@@ -294,7 +294,7 @@ window.postMessage({type:'arcana-cmd', cmd:'next'|'stop'}, '*');</pre>
         <img id="tbAvatar" class="tb-avatar" alt="Avatar spectator">
         <div>
           <div class="tb-who" id="tbWho">Nicio citire activă</div>
-          <div class="tb-meta" id="tbMeta">Scrie o dată în chat sau în panoul Manual</div>
+          <div class="tb-meta" id="tbMeta">Scrie o dată, lună sau număr în chat ori în panoul Manual</div>
         </div>
       </div>
       <div class="tb-const" id="tbConst"></div>
@@ -604,7 +604,7 @@ function openPopupStage(){
 $('#bPopup').onclick=openPopupStage;
 $('#bPopup2').onclick=openPopupStage;
 
-/* ================= MODUL 2: ASTRO ================= */
+/* ================= MODUL 2: ASTRO + EXTRAGERE FLEXIBILĂ (LUNI / NUMERE / GREȘELI) ================= */
 const SIGNS=[
 {n:'Berbec',s:'♈',e:'Foc',t:['curajos','energic','direct']},
 {n:'Taur',s:'♉',e:'Pământ',t:['răbdător','loial','senzual']},
@@ -623,7 +623,23 @@ const zodiac=(d,m)=>SIGNS[d>=CUT[m-1]?START[m-1]:START[(m+10)%12]];
 const NUANTE=['inițiativă','echilibru','exprimare','stabilitate','schimbare','armonie','intuiție','putere','încheiere de ciclu','noroc','inspirație','creativitate','transformare','mișcare','magnetism','introspecție','ambiție','curaj','independență','sensibilitate','bucurie','construcție','libertate','grijă','înțelepciune','abundență','compasiune','determinare','viziune','farmec','perseverență'];
 const CIF={1:'lider și început nou',2:'parteneriat și răbdare',3:'creativitate și exprimare',4:'muncă serioasă și baze solide',5:'libertate și schimbare',6:'grijă și armonie',7:'căutare interioară',8:'putere și abundență',9:'încheiere de cicluri și compasiune',11:'intuiție înaltă',22:'marele constructor',33:'învățătorul plin de compasiune'};
 const TAROT=[['Nebunul','un nou început plin de încredere'],['Magicianul','puterea de a-ți transforma dorințele în realitate'],['Marea Preoteasă','intuiția și secretele care ies la lumină'],['Împărăteasa','abundență, grijă și rodire'],['Împăratul','structură, autoritate și protecție'],['Ierofantul','înțelepciune și tradiții care te ghidează'],['Îndrăgostiții','o alegere din inimă și o legătură profundă'],['Carul','victorie prin voință și direcție clară'],['Forța','blândețea care învinge orice frică'],['Pustnicul','o pauză de reflecție care aduce claritate'],['Roata Norocului','o schimbare de ciclu în favoarea ta'],['Dreptatea','echilibru și consecințe corecte'],['Spânzuratul','o nouă perspectivă după o așteptare'],['Moartea','sfârșitul unui capitol și începutul altuia'],['Cumpătarea','armonie, răbdare și măsură'],['Diavolul','ceea ce te leagă și poți alege să eliberezi'],['Turnul','o schimbare bruscă care curăță drumul'],['Steaua','speranță și vindecare'],['Luna','vise, emoții și lucruri încă ascunse'],['Soarele','bucurie, succes și energie pură'],['Judecata','o chemare la renaștere și iertare'],['Lumea','împlinire și un cerc care se închide frumos']];
-const MONTHS={ianuarie:1,februarie:2,martie:3,aprilie:4,mai:5,iunie:6,iulie:7,august:8,septembrie:9,octombrie:10,noiembrie:11,decembrie:12};
+
+const MONTH_ALIASES={
+  ianuarie:1,ian:1,januarie:1,
+  februarie:2,feb:2,fevruarie:2,fev:2,februari:2,
+  martie:3,mar:3,marti:3,
+  aprilie:4,apr:4,april:4,
+  mai:5,may:5,
+  iunie:6,iun:6,iuni:6,
+  iulie:7,iul:7,iuli:7,
+  august:8,aug:8,
+  septembrie:9,sept:9,sep:9,septembri:9,
+  octombrie:10,oct:10,octombri:10,
+  noiembrie:11,nov:11,noiembri:11,
+  decembrie:12,dec:12,decembri:12
+};
+const MONTH_KEYS=Object.keys(MONTH_ALIASES).sort((a,b)=>b.length-a.length).join('|');
+
 const isLeap=y=>y%4===0&&(y%100!==0||y%400===0);
 function validDate(d,m,y){
   if(!(m>=1&&m<=12&&d>=1))return false;
@@ -632,17 +648,54 @@ function validDate(d,m,y){
   if(y!==null&&(y<1900||y>new Date().getFullYear()))return false;
   return true;
 }
+
+function extractMonthFromText(normText){
+  const re=new RegExp(`\\b(${MONTH_KEYS})\\b`,'i');
+  const m=normText.match(re);
+  if(!m)return null;
+  return MONTH_ALIASES[m[1].toLowerCase()]||null;
+}
+
 function parseDate(text){
   if(!text)return null;
-  const t=String(text).toLowerCase();
-  let m=t.match(/(?<!\d)(\d{1,2})\s*[.\/\-]\s*(\d{1,2})(?:\s*[.\/\-]\s*(\d{4}|\d{2}))?(?!\d)/),d,mo,y;
-  if(m){d=+m[1];mo=+m[2];y=m[3]?(m[3].length===2?(+m[3]>30?1900+ +m[3]:2000+ +m[3]):+m[3]):null}
-  else{
-    m=t.match(/(?<!\d)(\d{1,2})\s+(ianuarie|februarie|martie|aprilie|mai|iunie|iulie|august|septembrie|octombrie|noiembrie|decembrie)(?:\s+(\d{4}))?/);
-    if(!m)return null;d=+m[1];mo=MONTHS[m[2]];y=m[3]?+m[3]:null;
+  const t=String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+  // 1. Format numeric ZZ.LL / ZZ/LL / ZZ-LL (opțional cu an)
+  let m=t.match(/(?<!\d)(\d{1,2})\s*[.\/\-]\s*(\d{1,2})(?:\s*[.\/\-]\s*(\d{4}|\d{2}))?(?!\d)/);
+  if(m){
+    const d=+m[1],mo=+m[2],y=m[3]?(m[3].length===2?(+m[3]>30?1900+ +m[3]:2000+ +m[3]):+m[3]):null;
+    if(validDate(d,mo,y))return{d,m:mo,y,approx:false};
   }
-  return validDate(d,mo,y)?{d,m:mo,y}:null;
+
+  // 2. Zi + lună scrisă (ex. "14 mai", "luna geb februarie 1995", "3 feb")
+  const dayMonthRe=new RegExp(`(?<!\\d)(\\d{1,2})\\s*(?:de\\s+|din\\s+)?(${MONTH_KEYS})(?:\\s+(\\d{4}))?`,'i');
+  m=t.match(dayMonthRe);
+  if(m){
+    const d=+m[1],mo=MONTH_ALIASES[m[2].toLowerCase()],y=m[3]?+m[3]:null;
+    if(validDate(d,mo,y))return{d,m:mo,y,approx:false};
+  }
+
+  // 3. Doar lună scrisă în mesaj (ex. "februarie", "martie", "luna geb februarie")
+  const foundMonth=extractMonthFromText(t);
+  if(foundMonth){
+    const yrMatch=t.match(/\b(19\d\d|20\d\d)\b/);
+    const y=yrMatch?+yrMatch[1]:null;
+    const d=Math.min(15,[31,(y?isLeap(y):true)?29:28,31,30,31,30,31,31,30,31,30,31][foundMonth-1]);
+    return{d,m:foundMonth,y,approx:true};
+  }
+
+  // 4. Doar un număr izolat 1..31 (ex. "05", "10", "zi 22") -> folosește ziua respectivă și luna curentă
+  const numMatch=t.match(/(?<!\d)0?([1-9]|[12]\d|3[01])(?!\d)/);
+  if(numMatch){
+    const d=+numMatch[1];
+    const now=new Date();
+    const mo=now.getMonth()+1;
+    if(validDate(d,mo,null))return{d,m:mo,y:null,approx:true};
+  }
+
+  return null;
 }
+
 const reduceNum=n=>{while(n>9&&![11,22,33].includes(n))n=String(n).split('').reduce((a,c)=>a+ +c,0);return n};
 const lifePath=(d,m,y)=>reduceNum([...(String(d)+String(m)+String(y))].reduce((a,c)=>a+ +c,0));
 function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}}
@@ -654,7 +707,7 @@ function buildCtx(it){
   const cifra=an?lifePath(d,m,an):null;
   const rng=rngFrom(it.nume+d+'.'+m+(an||'')+tema);
   const card=TAROT[Math.floor(rng()*TAROT.length)];
-  return{nume:it.nume,zi:d,luna:m,an:an||'',zodie:sg.n,simbol:sg.s,element:sg.e,tema,nuanta:NUANTE[(nivel===1?today:d)-1],cifra:cifra||'',cifraText:cifra?CIF[cifra]:'',carte:card[0],carteSens:card[1],trasaturi:sg.t,rng,nivel};
+  return{nume:it.nume,zi:d,luna:m,an:an||'',zodie:sg.n,simbol:sg.s,element:sg.e,tema,nuanta:NUANTE[(nivel===1?today:d)-1],cifra:cifra||'',cifraText:cifra?CIF[cifra]:'',carte:card[0],carteSens:card[1],trasaturi:sg.t,rng,nivel,approx:!!it.date.approx};
 }
 const fill=(s,c)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>c[k]!==undefined&&c[k]!==null?c[k]:'');
 
@@ -983,7 +1036,8 @@ function renderQueue(){
     const li=document.createElement('li');
     li.className=(it.status==='playing'?'playing ':'')+(it.status==='done'?'done ':'')+(it.vip?'vip':'');
     const avHtml=it.avatar?`<img class="q-av" src="${esc(it.avatar)}" alt="" onerror="this.style.display='none'">`:'';
-    li.innerHTML=`${avHtml}<div class="info"><div class="nm">${it.vip?'👑 ':''}${esc(it.nume)}</div><div class="sub">${it.date.d}.${it.date.m}${it.date.y?'.'+it.date.y:''} · ${esc(it.tema)}</div></div>
+    const dtLabel=`${it.date.d}.${it.date.m}${it.date.y?'.'+it.date.y:''}${it.date.approx?' (estimat)':''}`;
+    li.innerHTML=`${avHtml}<div class="info"><div class="nm">${it.vip?'👑 ':''}${esc(it.nume)}</div><div class="sub">${esc(dtLabel)} · ${esc(it.tema)}</div></div>
     <button class="sec sm" data-act="play">▶</button><button class="sec sm" data-act="del">✕</button>`;
     li.querySelector('[data-act=play]').onclick=()=>playItem(it);
     li.querySelector('[data-act=del]').onclick=()=>{queue.splice(idx,1);renderQueue()};
@@ -1012,7 +1066,7 @@ async function playItem(it){
   renderQueue();
 
   const c=buildCtx(it);
-  const metaStr=`${c.simbol} ${c.zodie} · ${c.element} · ${c.tema.toUpperCase()}${c.cifra?' · Cifra '+c.cifra:''}`;
+  const metaStr=`${c.simbol} ${c.zodie} · ${c.element} · ${c.tema.toUpperCase()}${c.cifra?' · Cifra '+c.cifra:''}${c.approx?' · estimat':''}`;
   setBoardAvatar(it.avatar||'');
   $('#tbWho').textContent=`${c.simbol} ${c.nume}`;
   $('#tbMeta').textContent=metaStr;
@@ -1099,7 +1153,7 @@ function enqueue(user,rawText,opts={}){
     queue.push(item);
   }
   renderQueue();
-  logEvt(`Adăugat în coadă: ${item.nume} (${dt.d}.${dt.m}${dt.y?'.'+dt.y:''} · ${tema})`);
+  logEvt(`Adăugat în coadă: ${item.nume} (${dt.d}.${dt.m}${dt.y?'.'+dt.y:''}${dt.approx?' ~':''} · ${tema})`);
   if(opts.now)playItem(item);
   else if(!playing&&S.autoNext)playNext();
   return true;
@@ -1163,18 +1217,18 @@ $$('.tabs button').forEach(b=>b.onclick=()=>{
 });
 function prevInfo(){
   const dt=parseDate($('#dataInput').value),p=$('#prevInfo');
-  if(!dt){p.textContent='Introdu o dată validă (ex: 14.05 sau 14.05.1995)';p.className='prev bad';return}
+  if(!dt){p.textContent='Introdu o dată, lună (februarie, martie) sau număr (ex: 05)';p.className='prev bad';return}
   const sg=zodiac(dt.d,dt.m);
-  p.textContent=`${sg.s} ${sg.n} (${sg.e}) · ${dt.d}.${dt.m}${dt.y?'.'+dt.y+' · Cifra '+lifePath(dt.d,dt.m,dt.y):''}`;
+  p.textContent=`${sg.s} ${sg.n} (${sg.e}) · ${dt.d}.${dt.m}${dt.y?'.'+dt.y:''}${dt.approx?' (estimat)':''}${dt.y?' · Cifra '+lifePath(dt.d,dt.m,dt.y):''}`;
   p.className='prev';
 }
 $('#bAdd').onclick=()=>{
   if(!enqueue($('#nume').value.trim()||'Spectator',$('#dataInput').value,{manual:true,tema:$('#tema').value,nivel:+$('#nivel').value}))
-    toast('Data introdusă nu este validă!');
+    toast('Nu am putut extrage o dată/lună/număr valid!');
 };
 $('#bNow').onclick=()=>{
   if(!enqueue($('#nume').value.trim()||'Spectator',$('#dataInput').value,{manual:true,now:true,tema:$('#tema').value,nivel:+$('#nivel').value}))
-    toast('Data introdusă nu este validă!');
+    toast('Nu am putut extrage o dată/lună/număr valid!');
 };
 $('#bStop').onclick=$('#bStop2').onclick=$('#bStop3').onclick=()=>{clearTimeout(nextTimer);stopSpeech();playing=false;updateGoldenStandby();renderQueue()};
 $('#bNext').onclick=()=>playNext();
