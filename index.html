@@ -13,8 +13,8 @@ body[data-v=ruby]{--a:#ff6b81;--b:#ffb199}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body.overlay{background:transparent}
 
-/* LAYOUT 3 COLOANE: 1. Control Board | 2. Text Generare | 3. Foto/Video + Scenă 9:16 */
-.app{display:grid;grid-template-columns:minmax(320px,430px) minmax(270px,360px) 1fr;height:100vh;overflow:hidden}
+/* LAYOUT 3 COLOANE: 1. Control Board | 2. Text Generare | 3. Scenă Verticală (Foto Întreagă Sus + Text Jos) */
+.app{display:grid;grid-template-columns:minmax(310px,410px) minmax(260px,350px) 1fr;height:100vh;overflow:hidden}
 .panel{background:var(--pn);overflow-y:auto;border-right:1px solid #2a2347;display:flex;flex-direction:column}
 .text-board{background:#100c20;border-right:1px solid #2a2347;display:flex;flex-direction:column;padding:14px;overflow-y:auto}
 .text-board-hdr{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2a2347;margin-bottom:12px}
@@ -59,50 +59,49 @@ h3{margin:16px 0 4px;font-size:13px;color:var(--a)}
 p.h{color:var(--mu);font-size:12px;margin:4px 0}
 
 /* COLOANA 3: PREVIEW & BUTOANE FULLSCREEN / POPUP */
-.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;overflow:hidden;position:relative;background:repeating-conic-gradient(#120d22 0 25%,#0e0a1b 0 50%) 0 0/24px 24px}
-.stage-toolbar{display:flex;gap:8px;margin-bottom:8px;z-index:10}
-.stage-toolbar button{background:rgba(20,16,38,.92);color:var(--tx);border:1px solid var(--a);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 12px;overflow:hidden;position:relative;background:repeating-conic-gradient(#120d22 0 25%,#0e0a1b 0 50%) 0 0/24px 24px}
+.stage-toolbar{display:flex;gap:8px;margin-bottom:6px;z-index:10}
+.stage-toolbar button{background:rgba(20,16,38,.92);color:var(--tx);border:1px solid var(--a);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
 .stage-toolbar button:hover{background:var(--a);color:#150d2b}
 
-/* STAGE 9:16 IMPARTIT PE VERTICALA IN 2 CADRE (SUS: FOTO/VIDEO ASTROLOG | JOS: TEXT CITIT) */
-.stage{container-type:inline-size;position:relative;height:min(88vh,calc(100% - 42px));aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0b0719;display:flex;flex-direction:column;border:1px solid #2a2347}
+/* STAGE VERTICAL: POZA ÎNTREAGĂ SUS + TEXTUL DEDESUBT (FĂRĂ SĂ TAIE DIN POZĂ) */
+.stage{container-type:inline-size;position:relative;height:min(90vh,calc(100% - 36px));aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0b0719;display:flex;flex-direction:column;border:1px solid #2a2347}
 body.overlay .stage{position:fixed;inset:0;width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;border:0}
 body.overlay .panel,body.overlay .text-board,body.overlay .stage-toolbar{display:none}
 body.overlay .app{display:block}
 body.overlay .preview{padding:0;background:transparent}
 
-/* CADRUL DE SUS: IMAGINE / GIF / VIDEO ASTROLOG */
-.media-pane{position:relative;width:100%;flex:1 1 56%;min-height:46%;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#2a1858 0,#0e0a22 75%);display:flex;align-items:center;justify-content:center}
-.media-pane img,.media-pane video{width:100%;height:100%;object-fit:cover;object-position:center top;display:none}
+/* CADRUL 1 (SUS): POZA / GIF / VIDEO VIZIBILĂ ÎNTREAGĂ, FĂRĂ TEXT PESTE EA */
+.media-pane{position:relative;width:100%;flex:1 1 auto;min-height:0;overflow:hidden;background:radial-gradient(120% 85% at 50% 15%,#261552 0,#090614 80%);display:flex;align-items:center;justify-content:center}
+.media-pane img,.media-pane video{width:100%;height:100%;object-fit:contain;object-position:center center;display:none}
+.media-pane.fit-cover img,.media-pane.fit-cover video{object-fit:cover;object-position:center top}
 .media-pane.has-media img.active,.media-pane.has-media video.active{display:block}
-.media-fade{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(to bottom,transparent,#0b0719);pointer-events:none}
-.brand{position:absolute;top:4cqw;left:0;right:0;text-align:center;font-size:3.4cqw;letter-spacing:.45em;color:var(--a);text-shadow:0 2px 10px #000,0 0 12px var(--a);z-index:3;padding:0 3cqw}
 
-/* CADRUL DE JOS: TEXTUL CITIT (SUB IMAGINE, NU PESTE EA) */
-.text-pane{position:relative;width:100%;flex:0 0 auto;min-height:38%;max-height:54%;background:linear-gradient(180deg,#0b0719 0%,#130c2b 100%);border-top:1px solid rgba(179,136,255,.35);padding:4cqw 5cqw 9cqw;display:flex;flex-direction:column;justify-content:center;z-index:2}
-.card{background:rgba(20,13,46,.92);border:1.5px solid var(--a);border-radius:4.5cqw;padding:4.5cqw;position:relative;opacity:0;transform:translateY(4cqw) scale(.98);transition:.45s cubic-bezier(.2,.9,.3,1);box-shadow:0 0 6cqw -2cqw var(--b)}
-.card.show{opacity:1;transform:none}
-.who{font-size:6.2cqw;font-weight:800;text-align:center;word-break:break-word}
-.meta{font-size:3.4cqw;text-align:center;color:var(--a);margin:1cqw 0 3cqw;letter-spacing:.06em}
-.txt{font-size:4.4cqw;line-height:1.36;text-align:center}
+/* CADRUL 2 (JOS): TEXTUL CITIT DEDEUSBTUL POZEI */
+.text-pane{position:relative;width:100%;flex:0 0 auto;background:#0d081e;border-top:1px solid rgba(179,136,255,.3);padding:3cqw 4.5cqw 7cqw;display:flex;flex-direction:column;justify-content:center;z-index:2}
+.card{background:rgba(20,13,46,.95);border:1.5px solid var(--a);border-radius:4cqw;padding:3.6cqw;position:relative;opacity:0;transform:translateY(3cqw) scale(.98);transition:.4s cubic-bezier(.2,.9,.3,1);box-shadow:0 0 5cqw -2cqw var(--b);display:none}
+.card.show{display:block;opacity:1;transform:none}
+.who{font-size:5.6cqw;font-weight:800;text-align:center;word-break:break-word}
+.meta{font-size:3.1cqw;text-align:center;color:var(--a);margin:.6cqw 0 2.2cqw;letter-spacing:.06em}
+.txt{font-size:4cqw;line-height:1.34;text-align:center}
 .txt span,.rid span{transition:color .2s,opacity .2s;opacity:.85}
 .txt span.sp,.rid span.sp{opacity:1;color:#fff}.txt span.cu,.rid span.cu{color:var(--b);text-shadow:0 0 3cqw var(--b);opacity:1}
-.idle{text-align:center;font-size:4.6cqw;font-weight:700;color:var(--a);text-shadow:0 0 12px rgba(0,0,0,.9);animation:pu 2.4s infinite;display:none;padding:4cqw}
+.idle{text-align:center;font-size:4.2cqw;font-weight:700;color:var(--a);animation:pu 2.4s infinite;display:none;padding:1.5cqw 0}
 .idle.show{display:block}
 @keyframes pu{50%{opacity:.5}}
-.next{position:absolute;left:0;right:0;bottom:2.8cqw;text-align:center;font-size:3.1cqw;color:var(--mu)}
-.const{height:24cqw;margin:-1cqw 0 2cqw}
+.next{position:absolute;left:0;right:0;bottom:2cqw;text-align:center;font-size:2.9cqw;color:var(--mu)}
+.const{height:20cqw;margin:-.5cqw 0 1.5cqw}
 .const svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 1.4cqw var(--a))}
 .const line{stroke:var(--a);stroke-width:.9;stroke-linecap:round;opacity:.9}
 .const circle{fill:#fff;transform-box:fill-box;transform-origin:center}
 @keyframes dr{to{stroke-dashoffset:0}}
 @keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.5)}}
 @keyframes pp{from{opacity:0;transform:scale(0)}}
-.rid{font-size:4.5cqw;line-height:1.35;text-align:center;font-style:italic;display:none}
-.ans{font-size:8cqw;font-weight:800;text-align:center;color:var(--a);text-shadow:0 0 4cqw var(--b);display:none;margin:1cqw 0}
+.rid{font-size:4cqw;line-height:1.3;text-align:center;font-style:italic;display:none}
+.ans{font-size:7cqw;font-weight:800;text-align:center;color:var(--a);text-shadow:0 0 4cqw var(--b);display:none;margin:.8cqw 0}
 .ans.pop{animation:ansPop .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes ansPop{from{transform:scale(.2);opacity:0}}
-.toast{position:absolute;left:4cqw;right:4cqw;top:11cqw;background:#3b1020;color:#ffd6dc;border:1px solid var(--er);border-radius:3cqw;padding:3cqw;font-size:3.4cqw;opacity:0;pointer-events:none;transition:.3s;z-index:9}
+.toast{position:absolute;left:4cqw;right:4cqw;top:4cqw;background:#3b1020;color:#ffd6dc;border:1px solid var(--er);border-radius:3cqw;padding:3cqw;font-size:3.4cqw;opacity:0;pointer-events:none;transition:.3s;z-index:9}
 .toast.show{opacity:1}
 
 /* FULLSCREEN STAGE */
@@ -201,21 +200,20 @@ body.overlay .preview{padding:0;background:transparent}
 
   <!-- ASPECT / DATE -->
   <div class="tab" id="t6">
-    <h3>🖼️ Imagine / GIF / Video Astroloagă (Sus)</h3>
-    <p class="h">Acceptă: <b>PNG, JPG, GIF, SVG, WEBP</b> (se salvează permanent) și <b>MP4, WEBM</b> (rulează în buclă).</p>
+    <h3>🖼️ Imagine / GIF / Video Astroloagă (Vizibilă Întreagă)</h3>
+    <p class="h">Acceptă: <b>PNG, JPG, GIF, SVG, WEBP</b> și <b>MP4, WEBM</b>.</p>
     <input type="file" id="astroMediaFile" accept=".png,.jpg,.jpeg,.gif,.svg,.webp,.mp4,.webm,image/*,video/mp4,video/webm">
     <div class="row" style="margin-top:8px">
       <div>
-        <label>Înălțime cadru foto/video (%)</label>
-        <input type="range" data-k="mediaSplit" id="mediaSplit" min="35" max="72" step="1">
+        <label>Mod încadrare poză</label>
+        <select data-k="mediaMode" id="mediaMode">
+          <option value="contain">Întreagă (fără tăiere)</option>
+          <option value="cover">Umple cadrul (poate tăia)</option>
+        </select>
       </div>
       <div>
-        <label>Poziție cadru</label>
-        <select data-k="mediaFit" id="mediaFit">
-          <option value="center top">Sus (față + bust)</option>
-          <option value="center center">Centru</option>
-          <option value="center bottom">Jos</option>
-        </select>
+        <label>Înălțime zonă text jos (%)</label>
+        <input type="range" data-k="textHeightPct" id="textHeightPct" min="14" max="42" step="1">
       </div>
     </div>
     <div class="btns">
@@ -226,7 +224,6 @@ body.overlay .preview{padding:0;background:transparent}
 
     <h3>🎨 Aspect Overlay</h3>
     <label>Temă vizuală overlay</label><select data-k="visual" id="visSel"><option value="violet">Violet mistic</option><option value="gold">Aur</option><option value="emerald">Smarald</option><option value="ruby">Rubin</option></select>
-    <label>Nume brand (sus)</label><input data-k="brand">
     <label>Text când coada e goală (jos)</label><input data-k="idleText">
     <h3>Texte custom (JSON / CSV)</h3>
     <p class="h" id="dbInfo"></p>
@@ -242,7 +239,6 @@ body.overlay .preview{padding:0;background:transparent}
   <div class="tab" id="t7">
     <h3>Conectare OBS Studio</h3>
     <p class="h">1) Adaugă o sursă <b>Browser</b>. 2) URL: adresa acestui fișier + <code>?overlay=1</code> (ex. <code>https://djcioko.github.io/oracolul-stelelor-live/?overlay=1</code>). 3) Lățime 1080, Înălțime 1920 (sau 540×960). 4) Bifează „Control audio prin OBS” dacă vrei vocea în stream.</p>
-    <p class="h">Poți folosi și butonul <b>❐ Pop-up Fereastră</b> deasupra scenei pentru a deschide o fereastră dedicată de captură (Window Capture) în OBS sau TikTok Live Studio.</p>
     <h3>Conectare TikFinity</h3>
     <p class="h">Pornește TikFinity, conectează-te la LIVE, apoi în tab-ul <b>Live</b> apasă Conectează (ws://localhost:21213/). Evenimentele <code>chat</code> intră în coadă dacă conțin o dată validă, iar <code>gift</code> acordă prioritate VIP utilizatorului.</p>
     <h3>Alte surse (postMessage)</h3>
@@ -255,7 +251,7 @@ window.postMessage({type:'arcana-cmd', cmd:'next'|'stop'}, '*');</pre>
   </div>
 </div>
 
-<!-- COLOANA 2: TEXT GENERARE (PANOU DEDICAT PENTRU CITIRE) -->
+<!-- COLOANA 2: TEXT GENERARE -->
 <div class="text-board">
   <div class="text-board-hdr">
     <h2>📜 Text Generare</h2>
@@ -272,22 +268,20 @@ window.postMessage({type:'arcana-cmd', cmd:'next'|'stop'}, '*');</pre>
   </div>
 </div>
 
-<!-- COLOANA 3: SCENA 9:16 (SUS: FOTO/VIDEO ASTROLOG | JOS: TEXT CITIT) -->
+<!-- COLOANA 3: SCENĂ VERTICALĂ (SUS: POZA ÎNTREAGĂ FĂRĂ TEXT PESTE EA | JOS: TEXTUL CITIT) -->
 <div class="preview">
   <div class="stage-toolbar">
     <button type="button" id="bFullScreen">⛶ Full Screen</button>
     <button type="button" id="bPopup">❐ Pop-up Fereastră</button>
   </div>
   <div class="stage" id="stage">
-    <!-- CADRU 1 (SUS): IMAGINE / GIF / VIDEO ASTROLOG -->
+    <!-- CADRU 1 (SUS): POZA / GIF / VIDEO VIZIBILĂ ÎNTREAGĂ, FĂRĂ TEXT PESTE EA -->
     <div class="media-pane" id="mediaPane">
-      <div class="brand" id="brand"></div>
       <img id="astroImg" alt="Astroloagă">
       <video id="astroVid" autoplay loop muted playsinline></video>
-      <div class="media-fade"></div>
     </div>
 
-    <!-- CADRU 2 (JOS): TEXT CITIT SUB IMAGINE -->
+    <!-- CADRU 2 (JOS): TEXTUL CITIT SUB POZĂ -->
     <div class="text-pane" id="textPane">
       <div class="idle show" id="idle"></div>
       <div class="card" id="card">
@@ -319,10 +313,9 @@ if(OVERLAY)document.body.classList.add('overlay');
 const LS='arcana-live-ai-v1';
 const LS_MEDIA='arcana-astro-media-v1';
 const DEF_PROMPT='Ești Oracolul Stelelor, o ghidă astrologică caldă și misterioasă care vorbește în limba română în timpul unui live. Spectator: {nume}. Data nașterii: {zi}.{luna} {an}. Zodie: {zodie} (element: {element}). Temă: {tema}. Energia zilei de naștere: {nuanta}. Cifra destinului: {cifra}. Carte tarot (doar dacă tema e tarot): {carte}. Scrie exact {propozitii} propoziții scurte, pozitive, personalizate, la persoana a doua, fără liste, fără emoji, fără markdown, fără promisiuni certe medicale, financiare sau juridice. Scrie pentru a fi rostit cu voce tare: propoziții scurte, cu virgule și puncte de suspensie pentru pauze, într-un ton blând, misterios și cald, ca o astroloagă.';
-const DEF={nume:'',dataInput:'',tema:'general',nivel:3,defaultTema:'general',chatNivel:3,source:'hybrid',groqKey:'',model:'llama-3.3-70b-versatile',temperature:.8,propozitii:3,timeoutMs:6000,systemPrompt:DEF_PROMPT,preferCustom:true,riddle:true,ttsEngine:'browser',geminiKey:'',geminiModel:'gemini-3.8-flash-tts',geminiVoice:'Sulafat',geminiStyle:'Say in a slow, mysterious and warm voice, like a fortune teller reading the stars by candlelight, with soft pauses and gentle emphasis on key words',autoNext:true,pauseMs:2000,maxQueue:40,autoSpeak:true,voiceURI:'',rate:1,pitch:1,volume:1,ttsExtUrl:'',wsUrl:'ws://localhost:21213/',wsAuto:false,cooldown:60,vipMinutes:10,requireYear:false,visual:'violet',brand:'ORACOLUL STELELOR',idleText:'SCRIE DATA NAȘTERII ÎN CHAT ✨',mediaSplit:58,mediaFit:'center top',customDB:{}};
+const DEF={nume:'',dataInput:'',tema:'general',nivel:3,defaultTema:'general',chatNivel:3,source:'hybrid',groqKey:'',model:'llama-3.3-70b-versatile',temperature:.8,propozitii:3,timeoutMs:6000,systemPrompt:DEF_PROMPT,preferCustom:true,riddle:true,ttsEngine:'browser',geminiKey:'',geminiModel:'gemini-3.8-flash-tts',geminiVoice:'Sulafat',geminiStyle:'Say in a slow, mysterious and warm voice, like a fortune teller reading the stars by candlelight, with soft pauses and gentle emphasis on key words',autoNext:true,pauseMs:2000,maxQueue:40,autoSpeak:true,voiceURI:'',rate:1,pitch:1,volume:1,ttsExtUrl:'',wsUrl:'ws://localhost:21213/',wsAuto:false,cooldown:60,vipMinutes:10,requireYear:false,visual:'violet',idleText:'SCRIE DATA NAȘTERII ÎN CHAT ✨',mediaMode:'contain',textHeightPct:22,customDB:{}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
-if(S.brand==='ARCANA LIVE')S.brand='ORACOLUL STELELOR';
 if(typeof S.systemPrompt==='string')S.systemPrompt=S.systemPrompt.replace('Ești ARCANA,','Ești Oracolul Stelelor,');
 if(P.get('ws')){S.wsUrl=P.get('ws');S.wsAuto=true}
 if(P.get('theme'))S.visual=P.get('theme');
@@ -330,13 +323,11 @@ let saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}},250)}
 function applyVisual(){
   document.body.dataset.v=S.visual;
-  $('#brand').textContent=S.brand;
   $('#idle').textContent=S.idleText;
-  const split=Math.max(35,Math.min(72,Number(S.mediaSplit)||58));
-  $('#mediaPane').style.flexBasis=split+'%';
-  $('#textPane').style.minHeight=(100-split)+'%';
-  $('#astroImg').style.objectPosition=S.mediaFit||'center top';
-  $('#astroVid').style.objectPosition=S.mediaFit||'center top';
+  const pane=$('#mediaPane');
+  if(pane)pane.classList.toggle('fit-cover',S.mediaMode==='cover');
+  const th=Math.max(14,Math.min(42,Number(S.textHeightPct)||22));
+  if($('#textPane'))$('#textPane').style.flexBasis=th+'%';
 }
 function bindAll(){
   $$('[data-k]').forEach(el=>{
@@ -398,7 +389,7 @@ $('#astroMediaFile').onchange=e=>{
     const payload={kind:'video',src:activeObjectUrl,name:f.name};
     renderAstroMedia(payload);
     if(bcMedia)bcMedia.postMessage({type:'media-update',payload});
-    $('#mediaMsg').textContent=`Video încărcat: ${f.name} (rulează în buclă în sesiunea curentă).`;
+    $('#mediaMsg').textContent=`Video încărcat: ${f.name} (rulează în buclă).`;
     return;
   }
   const r=new FileReader();
@@ -410,7 +401,7 @@ $('#astroMediaFile').onchange=e=>{
       localStorage.setItem(LS_MEDIA,JSON.stringify(payload));
       $('#mediaMsg').textContent=`Imagine/GIF salvată: ${f.name}`;
     }catch(err){
-      $('#mediaMsg').textContent=`Afișat în sesiune (${f.name}), dar fișierul depășește limita de salvare permanentă a browserului (~5MB).`;
+      $('#mediaMsg').textContent=`Afișat în sesiune (${f.name}), fișierul depășește limita de stocare a browserului.`;
     }
     if(bcMedia)bcMedia.postMessage({type:'media-update',payload});
   };
