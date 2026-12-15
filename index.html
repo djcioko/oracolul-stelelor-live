@@ -128,6 +128,16 @@ body.overlay .preview{padding:0;background:transparent}
   <!-- VOCE -->
   <div class="tab" id="t4">
     <div class="chk"><input type="checkbox" data-k="autoSpeak" id="as"><label style="margin:0;color:var(--tx)" for="as">Auto-speak (citește cu voce)</label></div>
+    <h3>Motor vocal</h3>
+    <select data-k="ttsEngine"><option value="browser">Vocea browserului (gratuit, mai robotică)</option><option value="gemini">Gemini TTS (voce naturală, cu intonație)</option></select>
+    <label>Cheie API Gemini (aistudio.google.com → Get API key; rămâne doar în browserul tău)</label><input type="password" data-k="geminiKey" placeholder="AIza...">
+    <div class="row"><div><label>Model</label><input data-k="geminiModel" list="gemModels"></div><div><label>Voce (★ = potrivite pentru astroloagă)</label><select data-k="geminiVoice" id="gemVoice"><option value="Zephyr">Zephyr · Bright</option><option value="Puck">Puck · Upbeat</option><option value="Charon">Charon · Informative</option><option value="Kore">Kore · Firm</option><option value="Fenrir">Fenrir · Excitable</option><option value="Leda">Leda · Youthful</option><option value="Orus">Orus · Firm</option><option value="Aoede">Aoede · Breezy</option><option value="Callirrhoe">Callirrhoe · Easy-going</option><option value="Autonoe">Autonoe · Bright</option><option value="Enceladus">★ Enceladus · Breathy</option><option value="Iapetus">Iapetus · Clear</option><option value="Umbriel">Umbriel · Easy-going</option><option value="Algieba">★ Algieba · Smooth</option><option value="Despina">Despina · Smooth</option><option value="Erinome">Erinome · Clear</option><option value="Algenib">Algenib · Gravelly</option><option value="Rasalgethi">Rasalgethi · Informative</option><option value="Laomedeia">Laomedeia · Upbeat</option><option value="Achernar">★ Achernar · Soft</option><option value="Alnilam">Alnilam · Firm</option><option value="Schedar">Schedar · Even</option><option value="Gacrux">★ Gacrux · Mature</option><option value="Pulcherrima">Pulcherrima · Forward</option><option value="Achird">Achird · Friendly</option><option value="Zubenelgenubi">Zubenelgenubi · Casual</option><option value="Vindemiatrix">★ Vindemiatrix · Gentle</option><option value="Sadachbia">Sadachbia · Lively</option><option value="Sadaltager">Sadaltager · Knowledgeable</option><option value="Sulafat">★ Sulafat · Warm</option></select></div></div>
+    <datalist id="gemModels"><option value="gemini-3.8-flash-tts"><option value="gemini-3.8-flash-lite-tts"><option value="gemini-2.5-flash-preview-tts"><option value="gemini-2.5-pro-preview-tts"></datalist>
+    <label>Presetări de intonație</label><select id="gemPreset"></select>
+    <label>Instrucțiune de stil (engleza merge cel mai bine, începe cu „Say”)</label>
+    <textarea data-k="geminiStyle" id="gemStyle" style="min-height:90px"></textarea>
+    <h3>Viteză, volum și vocea browserului</h3>
+    <p class="h">Viteza și volumul se aplică și vocii Gemini (recomandat 0.85–0.95 pentru ton de astroloagă). Tonul și lista de voci sunt doar pentru vocea browserului (fallback).</p>
     <label>Voce</label><select data-k="voiceURI" id="voiceSel"></select>
     <div class="row"><div><label>Viteză <span id="vR"></span></label><input type="range" data-k="rate" min=".6" max="1.6" step=".05"></div>
     <div><label>Ton <span id="vP"></span></label><input type="range" data-k="pitch" min=".5" max="1.6" step=".05"></div></div>
@@ -185,6 +195,8 @@ window.postMessage({type:'arcana-cmd', cmd:'next'|'stop'}, '*');</pre>
     <h3>Șablon JSON texte custom</h3>
 <pre id="tplPre"></pre>
     <p class="h">CSV: o linie per text, <code>zodie;tema;text</code> (zodie „*” = valabil pentru toate).</p>
+    <h3>Voce de astroloagă (Gemini TTS)</h3>
+    <p class="h">1) Ia o cheie din aistudio.google.com → Get API key. 2) În tab-ul Voce alege „Gemini TTS” și lipește cheia. 3) Alege o voce ★ și o presetare de intonație. 4) Apasă Test voce și ajustează stilul, viteza (0.85–0.95) și vocea până sună cum vrei. Dacă Gemini eșuează, aplicația folosește automat vocea browserului.</p>
     <h3>Note</h3>
     <p class="h">Cheia Groq este folosită direct din browser: pentru produs public mută apelul pe un proxy propriu. Vocea în limba română depinde de vocile instalate în sistem (Chrome/Edge are, de regulă, „Microsoft Andrei/Alina”).</p>
   </div>
@@ -211,8 +223,8 @@ if(OVERLAY)document.body.classList.add('overlay');
 
 /* ================= SETĂRI + PERSISTENȚĂ ================= */
 const LS='arcana-live-ai-v1';
-const DEF_PROMPT='Ești Oracolul Stelelor, o ghidă astrologică caldă și misterioasă care vorbește în limba română în timpul unui live. Spectator: {nume}. Data nașterii: {zi}.{luna} {an}. Zodie: {zodie} (element: {element}). Temă: {tema}. Energia zilei de naștere: {nuanta}. Cifra destinului: {cifra}. Carte tarot (doar dacă tema e tarot): {carte}. Scrie exact {propozitii} propoziții scurte, pozitive, personalizate, la persoana a doua, fără liste, fără emoji, fără markdown, fără promisiuni certe medicale, financiare sau juridice. Textul trebuie să sune natural când e citit cu voce tare.';
-const DEF={nume:'',dataInput:'',tema:'general',nivel:3,defaultTema:'general',chatNivel:3,source:'hybrid',groqKey:'',model:'llama-3.3-70b-versatile',temperature:.8,propozitii:3,timeoutMs:6000,systemPrompt:DEF_PROMPT,preferCustom:true,riddle:true,autoNext:true,pauseMs:2000,maxQueue:40,autoSpeak:true,voiceURI:'',rate:1,pitch:1,volume:1,ttsExtUrl:'',wsUrl:'ws://localhost:21213/',wsAuto:false,cooldown:60,vipMinutes:10,requireYear:false,visual:'violet',brand:'ORACOLUL STELELOR',idleText:'Scrie data nașterii în chat ✨ ex: 14.05',customDB:{}};
+const DEF_PROMPT='Ești Oracolul Stelelor, o ghidă astrologică caldă și misterioasă care vorbește în limba română în timpul unui live. Spectator: {nume}. Data nașterii: {zi}.{luna} {an}. Zodie: {zodie} (element: {element}). Temă: {tema}. Energia zilei de naștere: {nuanta}. Cifra destinului: {cifra}. Carte tarot (doar dacă tema e tarot): {carte}. Scrie exact {propozitii} propoziții scurte, pozitive, personalizate, la persoana a doua, fără liste, fără emoji, fără markdown, fără promisiuni certe medicale, financiare sau juridice. Scrie pentru a fi rostit cu voce tare: propoziții scurte, cu virgule și puncte de suspensie pentru pauze, într-un ton blând, misterios și cald, ca o astroloagă.';
+const DEF={nume:'',dataInput:'',tema:'general',nivel:3,defaultTema:'general',chatNivel:3,source:'hybrid',groqKey:'',model:'llama-3.3-70b-versatile',temperature:.8,propozitii:3,timeoutMs:6000,systemPrompt:DEF_PROMPT,preferCustom:true,riddle:true,ttsEngine:'browser',geminiKey:'',geminiModel:'gemini-3.8-flash-tts',geminiVoice:'Sulafat',geminiStyle:'Say in a slow, mysterious and warm voice, like a fortune teller reading the stars by candlelight, with soft pauses and gentle emphasis on key words',autoNext:true,pauseMs:2000,maxQueue:40,autoSpeak:true,voiceURI:'',rate:1,pitch:1,volume:1,ttsExtUrl:'',wsUrl:'ws://localhost:21213/',wsAuto:false,cooldown:60,vipMinutes:10,requireYear:false,visual:'violet',brand:'ORACOLUL STELELOR',idleText:'Scrie data nașterii în chat ✨ ex: 14.05',customDB:{}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
 if(S.brand==='ARCANA LIVE')S.brand='ORACOLUL STELELOR';
@@ -416,10 +428,90 @@ async function extSpeak(text,id,o){
     await a.play();
   }catch(e){
     addLog('TTS extern eșuat: '+e.message+' → vocea browserului');
-    const keep=S.ttsExtUrl;S.ttsExtUrl='';try{speak(text,o)}finally{S.ttsExtUrl=keep}
+    const keep=S.ttsExtUrl;S.ttsExtUrl='';try{browserSpeak(text,o)}finally{S.ttsExtUrl=keep}
   }
 }
+/* ---- Gemini TTS ---- */
+const gCache=new Map();let gemActive=0;const gemWait=[];
+const gemOn=()=>S.ttsEngine==='gemini'&&!!S.geminiKey;
+const ansText=it=>'Răspunsul este '+((it.ctx&&it.ctx.zodie)||'')+'!';
+function gemSlot(fn){return new Promise((res,rej)=>{const run=()=>{gemActive++;fn().then(res,rej).finally(()=>{gemActive--;const n=gemWait.shift();if(n)n()})};gemActive<2?run():gemWait.push(run)})}
+function b64bytes(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function pcmWav(pcm,rate){
+  const h=new ArrayBuffer(44),v=new DataView(h),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+pcm.length,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length,true);
+  return new Blob([h,pcm],{type:'audio/wav'});
+}
+function findAudio(o){
+  if(o&&typeof o==='object'){
+    if(typeof o.data==='string'&&o.data.length>200)return o;
+    for(const v of Object.values(o)){const r=findAudio(v);if(r)return r}
+  }
+  return null;
+}
+async function gemCall(url,body){
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+  try{
+    const r=await fetch(url,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','x-goog-api-key':S.geminiKey},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+    const a=findAudio(j);if(!a)throw new Error('răspuns fără audio');
+    return a;
+  }catch(e){if(e.name==='AbortError')throw new Error('timeout 20s');throw e}
+  finally{clearTimeout(to)}
+}
+async function geminiFetch(text){
+  const t0=performance.now();
+  const style=(S.geminiStyle||'').trim(),prompt=style?style.replace(/[:\s]+$/,'')+': '+text:text;
+  const model=(S.geminiModel||'').trim()||'gemini-3.8-flash-tts',voice=S.geminiVoice||'Sulafat';
+  const base='https://generativelanguage.googleapis.com/v1beta/';
+  const classic=()=>gemCall(base+'models/'+encodeURIComponent(model)+':generateContent',{contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}});
+  const inter=()=>gemCall(base+'interactions',{model,input:[{type:'user_input',content:[{type:'text',text:prompt}]}],response_format:{type:'audio'},generation_config:{speech_config:[{voice}]}});
+  const order=/^gemini-3/.test(model)?[inter,classic]:[classic,inter];
+  let a=null;const errs=[];
+  for(const f of order){try{a=await f();break}catch(e){errs.push(e.message)}}
+  if(!a)throw new Error(errs.join(' | '));
+  const bytes=b64bytes(a.data),mime=String(a.mimeType||a.mime_type||'');
+  let blob;
+  if(bytes[0]===82&&bytes[1]===73&&bytes[2]===70&&bytes[3]===70)blob=new Blob([bytes],{type:'audio/wav'});
+  else{const m=mime.match(/rate=(\d+)/);blob=pcmWav(bytes,m?+m[1]:24000)}
+  addLog('Gemini voce: '+Math.round(performance.now()-t0)+' ms · '+text.length+' caractere');
+  return URL.createObjectURL(blob);
+}
+function geminiAudio(text){
+  const k=[S.geminiModel,S.geminiVoice,S.geminiStyle,text].join('|');
+  if(gCache.has(k))return gCache.get(k);
+  const p=gemSlot(()=>geminiFetch(text));gCache.set(k,p);p.catch(()=>gCache.delete(k));
+  if(gCache.size>30){gCache.delete(gCache.keys().next().value)}
+  return p;
+}
+function prefetchItem(it){
+  if(!gemOn()||!it||!it.text||!it.ctx)return;
+  const c=it.ctx;
+  if(S.riddle&&RIDDLES[c.zodie])geminiAudio(RIDDLES[c.zodie]).catch(()=>{});
+  geminiAudio(ansText(it)).catch(()=>{});
+  geminiAudio(it.text).catch(()=>{});
+}
+async function geminiSpeak(text,o){
+  try{speechSynthesis.cancel()}catch(e){}
+  if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
+  const id=++speakId;
+  const fb=why=>{if(id!==speakId)return;const m='Gemini TTS: '+why+' → folosesc vocea browserului';addLog(m);toast(m);const vm=$('#voiceMsg');if(vm)vm.textContent=m;browserSpeak(text,o)};
+  let url;
+  try{url=await geminiAudio(text)}catch(e){return fb(e.message)}
+  if(id!==speakId)return;
+  const a=new Audio(url);a.volume=S.volume;a.playbackRate=S.rate;curAudio=a;
+  let raf=0;const stop=()=>cancelAnimationFrame(raf);
+  a.onended=()=>{stop();if(id===speakId)o.onend()};
+  a.onerror=()=>{stop();fb('audio nevalid')};
+  a.onplaying=()=>{if(!o.onboundary)return;const loop=()=>{if(id!==speakId||a.ended)return;const f=a.duration>0?a.currentTime/a.duration:0;o.onboundary(Math.floor(f*text.length));raf=requestAnimationFrame(loop)};loop()};
+  a.play().catch(e=>{stop();fb('redare blocată ('+e.name+')')});
+}
 function speak(text,o){
+  if(gemOn()&&!S.ttsExtUrl){geminiSpeak(text,o);return}
+  browserSpeak(text,o);
+}
+function browserSpeak(text,o){
   try{speechSynthesis.cancel()}catch(e){}
   const id=++speakId;
   if(S.ttsExtUrl){extSpeak(text,id,o);return}
@@ -462,7 +554,7 @@ let Q=[],nid=1,cur=null,playing=false,token=0,timer=null;
 const vip=new Map(),lastSeen=new Map();
 function addItem(o,auto=true){
   const it={id:nid++,user:o.user||o.nume,nume:o.nume,date:o.date,tema:o.tema||'general',nivel:o.nivel||3,priority:o.priority||0,status:'gen',text:'',src:''};
-  it.promise=generate(it).then(()=>{if(it.status==='gen')it.status='ready';renderAll()});
+  it.promise=generate(it).then(()=>{if(it.status==='gen')it.status='ready';renderAll();if(pending().slice(0,2).includes(it))prefetchItem(it)});
   Q.push(it);renderAll();
   if(auto&&S.autoNext&&!playing)playNext();
   return it;
@@ -481,6 +573,7 @@ async function playItem(it){
   if(!it.text)await it.promise;
   if(my!==token)return;
   it.status='playing';
+  prefetchItem(it);{const nx=pending().filter(i=>i!==it)[0];if(nx&&nx.text)prefetchItem(nx)}
   let finished=false;
   const done=()=>{
     if(finished||my!==token)return;finished=true;
@@ -495,7 +588,7 @@ async function playItem(it){
       if(S.autoSpeak)speak(it.text,{onend:done,onboundary:ci=>hl($('#txt'),ci)});
       else timer=setTimeout(done,Math.max(6000,it.text.length*65));
     };
-    if(S.riddle&&S.autoSpeak)speak('Răspunsul este '+((it.ctx&&it.ctx.zodie)||'')+'!',{onend:()=>{if(my===token)timer=setTimeout(go,300)}});
+    if(S.riddle&&S.autoSpeak)speak(ansText(it),{onend:()=>{if(my===token)timer=setTimeout(go,300)}});
     else go();
   };
   const rd=S.riddle&&it.ctx&&RIDDLES[it.ctx.zodie];
@@ -675,8 +768,15 @@ const TEMPLATE={"Berbec":{"general":["{nume}, ca {zodie}, ai curajul care deschi
 function download(name,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
 /* ================= INIT ================= */
+const GEM_PRESETS=[
+['Astroloagă misterioasă și caldă','Say in a slow, mysterious and warm voice, like a fortune teller reading the stars by candlelight, with soft pauses and gentle emphasis on key words'],
+['Șoaptă mistică, lentă','Say in a soft, breathy whisper, slowly and mysteriously, as if sharing a secret written in the stars'],
+['Cititoare de tarot dramatică','Say in a deep, dramatic, theatrical voice, like a tarot reader revealing a card, with long pauses before important words'],
+['Prezentatoare energică de live','Say in a bright, friendly and enthusiastic voice, like a live stream host, with a smile in the voice']];
 function init(){
-  bindAll();applyVisual();dbInfo();
+  bindAll();
+  $('#gemPreset').innerHTML='<option value="">— alege o presetare —</option>'+GEM_PRESETS.map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join('');
+  $('#gemPreset').onchange=e=>{const p=GEM_PRESETS[e.target.value];if(!p)return;S.geminiStyle=p[1];$('#gemStyle').value=p[1];save();e.target.value=''};applyVisual();dbInfo();
   $('#tplPre').textContent=JSON.stringify(TEMPLATE,null,2);
   $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.tab))});
   $('#bAdd').onclick=()=>manualSubmit(false);$('#bNow').onclick=()=>manualSubmit(true);
@@ -697,7 +797,12 @@ function init(){
     try{const c=buildCtx({nume:'Test',date:{d:14,m:5,y:1995},tema:'general',nivel:3});const t=await groq(c);m.textContent=`OK în ${Math.round(performance.now()-t0)} ms: ${t}`;setAi('AI ok','ok')}
     catch(e){m.textContent='Eroare: '+e.message;setAi('AI eroare','err')}
   };
-  $('#bVoiceTest').onclick=()=>{stopAudio();$('#voiceMsg').textContent='Se testează vocea…';speak('Salut, sunt Oracolul Stelelor. Stelele îți trimit un mesaj special.',{onend(){$('#voiceMsg').textContent='Test terminat. Dacă n-ai auzit nimic, alege altă voce.'}})};
+  $('#bVoiceTest').onclick=()=>{
+    stopAudio();
+    if(S.ttsEngine==='gemini'&&!S.geminiKey){$('#voiceMsg').textContent='Introdu cheia Gemini sau alege vocea browserului.';return}
+    $('#voiceMsg').textContent=gemOn()?'Se generează vocea Gemini…':'Se testează vocea…';
+    speak('Dragă suflet, stelele au șoptit numele tău, și ți-au lăsat un mesaj. Ascultă-l, cu inima deschisă.',{onend(){$('#voiceMsg').textContent='Test terminat. Dacă n-ai auzit nimic sau nu-ți place tonul, schimbă vocea sau stilul.'}});
+  };
   $('#bWsOn').onclick=wsConnect;$('#bWsOff').onclick=wsOff;
   $('#bSim').onclick=()=>handleChat($('#simUser').value,$('#simText').value);
   $('#bSimGift').onclick=()=>handleGift($('#simUser').value,5);
